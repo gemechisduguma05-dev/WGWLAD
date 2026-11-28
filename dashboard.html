@@ -4,12 +4,175 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WGWLAD Dashboard</title>
+<title>WGWLAD | Dashboard</title>
 <link rel="stylesheet" href="style.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f3f6fb;
+    font-family: Arial, sans-serif;
+    color: #1e293b;
+}
+
+.dashboard {
+    width: min(1150px, 94%);
+    margin: 25px auto;
+}
+
+.topbar {
+    background: linear-gradient(120deg, #102b50, #176b87);
+    color: white;
+    padding: 25px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    box-shadow: 0 8px 25px #102b5020;
+}
+
+.topbar h2 {
+    margin: 0 0 6px;
+    font-size: 27px;
+}
+
+.topbar p {
+    margin: 0;
+    opacity: .85;
+}
+
+#logoutButton {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#logoutButton:hover {
+    background: #dc2626;
+}
+
+.welcome {
+    margin: 28px 0 20px;
+}
+
+.welcome h2 {
+    margin-bottom: 7px;
+    color: #102b50;
+}
+
+.welcome p {
+    color: #64748b;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 25px 0 35px;
+}
+
+.stat-card {
+    background: white;
+    padding: 23px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 5px 18px #0f172a08;
+}
+
+.stat-card h3 {
+    color: #64748b;
+    font-size: 15px;
+    margin: 0 0 15px;
+}
+
+.stat-number {
+    font-size: 34px;
+    font-weight: bold;
+    color: #102b50;
+    margin: 0;
+}
+
+.section-title {
+    color: #102b50;
+    margin-bottom: 18px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.card {
+    background: white;
+    padding: 23px;
+    border-radius: 14px;
+    border: 1px solid #e2e8f0;
+    transition: .2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #0f172a12;
+}
+
+.card h3 {
+    color: #176b87;
+    margin-top: 0;
+}
+
+.card p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.card a {
+    display: inline-block;
+    margin-top: 12px;
+    color: #176b87;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.card a:hover {
+    text-decoration: underline;
+}
+
+#dashboardMessage {
+    margin-top: 20px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+@media(max-width: 700px) {
+    .stats, .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar {
+        padding: 20px;
+    }
+
+    .topbar h2 {
+        font-size: 22px;
+    }
+}
+</style>
 </head>
+
 <body>
 
 <main class="dashboard">
+
     <header class="topbar">
         <div>
             <h2>WGWLAD</h2>
@@ -20,10 +183,34 @@
 
     <section class="welcome">
         <h2>Welcome, <span id="userName">User</span></h2>
-        <p id="userRole"></p>
+        <p id="userRole">Loading user information...</p>
     </section>
 
+    <h2 class="section-title">Dashboard Overview</h2>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <h3>Total Members</h3>
+            <p class="stat-number" id="totalMembers">...</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Families</h3>
+            <p class="stat-number" id="totalFamilies">...</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>System Users</h3>
+            <p class="stat-number" id="totalUsers">...</p>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">Management Sections</h2>
+
     <section class="cards">
+
         <div class="card">
             <h3>Members</h3>
             <p>Register and manage church members.</p>
@@ -32,22 +219,25 @@
 
         <div class="card">
             <h3>Families</h3>
-            <p>Manage family records.</p>
+            <p>Manage church family records.</p>
             <a href="families.html">Open Families →</a>
         </div>
 
         <div class="card">
             <h3>Users</h3>
-            <p>Manage system users.</p>
+            <p>Manage system users and permissions.</p>
             <a href="users.html">Manage Users →</a>
         </div>
+
     </section>
 
     <p id="dashboardMessage"></p>
+
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="dashboard.js"></script>
+
 </body>
 </html>
