@@ -2,99 +2,233 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WGWLAD - Member Registration</title>
-    <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <style>
-        .member-container {
-            max-width: 1000px;
-            margin: 30px auto;
-            padding: 24px;
-        }
+<title>WGWLAD | Member Management</title>
 
-        .member-header {
-            margin-bottom: 25px;
-        }
+<link rel="stylesheet" href="style.css">
 
-        .member-header h1 {
-            margin-bottom: 8px;
-        }
+<style>
+* {
+    box-sizing: border-box;
+}
 
-        .member-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 18px;
-        }
+body {
+    margin: 0;
+    background: #f3f6fb;
+    color: #1e293b;
+    font-family: Arial, sans-serif;
+    display: block;
+    min-height: 100vh;
+    padding: 15px;
+}
 
-        .member-field {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
+.member-container {
+    max-width: 1150px;
+    margin: 25px auto;
+    padding: 25px;
+}
 
-        .member-field input,
-        .member-field select {
-            padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 7px;
-            width: 100%;
-            box-sizing: border-box;
-        }
+.member-header {
+    background: linear-gradient(120deg,#102b50,#176b87);
+    color: white;
+    padding: 25px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
 
-        .member-section {
-            margin: 25px 0 15px;
-            padding-bottom: 8px;
-            border-bottom: 1px solid #ddd;
-        }
+.member-header h1 {
+    margin: 0 0 8px;
+}
 
-        .member-checkbox {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
+.member-header p {
+    margin: 0 0 15px;
+}
 
-        #saveMember {
-            padding: 13px 25px;
-            margin-top: 25px;
-            cursor: pointer;
-            border: none;
-            border-radius: 7px;
-            font-weight: bold;
-        }
+.member-header a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
 
-        #memberMessage {
-            margin-top: 15px;
-            font-weight: bold;
-        }
+.member-section {
+    margin: 28px 0 18px;
+    padding-bottom: 10px;
+    color: #102b50;
+    border-bottom: 2px solid #e2e8f0;
+}
 
-        @media(max-width: 650px) {
-            .member-grid {
-                grid-template-columns: 1fr;
-            }
+.member-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+}
 
-            .member-container {
-                padding: 15px;
-            }
-        }
-    </style>
+.member-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.member-field label {
+    font-weight: bold;
+    color: #334155;
+}
+
+.member-field input,
+.member-field select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: white;
+    font-size: 15px;
+}
+
+.member-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.member-checkbox input {
+    width: 18px;
+    height: 18px;
+}
+
+.action-button {
+    padding: 12px 22px;
+    margin-top: 22px;
+    background: #176b87;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.action-button:hover {
+    background: #102b50;
+}
+
+#cancelEdit {
+    background: #64748b;
+    margin-left: 8px;
+}
+
+#memberMessage {
+    margin-top: 15px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.list-container {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    margin-top: 35px;
+}
+
+.search-box {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    margin: 15px 0;
+    font-size: 15px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+thead {
+    background: #102b50;
+    color: white;
+}
+
+th, td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tbody tr:hover {
+    background: #f1f5f9;
+}
+
+.edit-button,
+.delete-button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    margin: 3px;
+}
+
+.edit-button {
+    background: #176b87;
+}
+
+.delete-button {
+    background: #dc2626;
+}
+
+#memberCount {
+    color: #176b87;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+@media(max-width:650px) {
+    .member-container {
+        padding: 8px;
+    }
+
+    .member-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .member-header {
+        padding: 18px;
+    }
+
+    .list-container {
+        padding: 12px;
+    }
+}
+</style>
 </head>
 
 <body>
 
-<div class="member-container">
+<main class="member-container">
 
-    <div class="member-header">
+    <!-- HEADER -->
+    <header class="member-header">
         <h1>WGWLAD</h1>
-        <h2>Member Registration</h2>
-        <p>Register a new church member</p>
+        <h2>Member Management</h2>
+        <p>Church Member Registration and Management System</p>
         <a href="dashboard.html">← Back to Dashboard</a>
-    </div>
+    </header>
 
+    <!-- REGISTRATION FORM -->
     <form id="memberForm">
 
-        <h3 class="member-section">1. Personal Information</h3>
+        <h3 class="member-section">
+            1. Personal Information
+        </h3>
 
         <div class="member-grid">
 
@@ -150,7 +284,9 @@
 
         </div>
 
-        <h3 class="member-section">2. Christian Life Information</h3>
+        <h3 class="member-section">
+            2. Christian Life Information
+        </h3>
 
         <div class="member-grid">
 
@@ -190,14 +326,18 @@
 
         </div>
 
-        <h3 class="member-section">3. Family Information</h3>
+        <h3 class="member-section">
+            3. Family Information
+        </h3>
 
         <div class="member-grid">
 
             <div class="member-field">
                 <label>Number of Children</label>
-                <input type="number" id="number_of_children"
-                       min="0" value="0">
+                <input type="number"
+                       id="number_of_children"
+                       min="0"
+                       value="0">
             </div>
 
             <div class="member-field">
@@ -213,7 +353,9 @@
 
             <div class="member-field">
                 <label>Registration Date *</label>
-                <input type="date" id="registration_date" required>
+                <input type="date"
+                       id="registration_date"
+                       required>
             </div>
 
         </div>
@@ -223,7 +365,9 @@
             <label for="is_family_head">Is Family Head?</label>
         </p>
 
-        <h3 class="member-section">4. Emergency Contact</h3>
+        <h3 class="member-section">
+            4. Emergency Contact
+        </h3>
 
         <div class="member-grid">
 
@@ -239,17 +383,71 @@
 
         </div>
 
-        <button type="submit" id="saveMember">
+        <button type="submit"
+                id="saveMember"
+                class="action-button">
             SAVE MEMBER
+        </button>
+
+        <button type="button"
+                id="cancelEdit"
+                class="action-button"
+                style="display:none;">
+            CANCEL EDIT
         </button>
 
         <p id="memberMessage"></p>
 
     </form>
 
-</div>
+    <!-- REGISTERED MEMBERS -->
+    <section class="list-container">
 
+        <h2 class="member-section">
+            Registered Members
+        </h2>
+
+        <p>View and manage existing church members.</p>
+
+        <input
+            type="search"
+            id="memberSearch"
+            class="search-box"
+            placeholder="Search by name, phone or address..."
+        >
+
+        <p id="memberCount">Loading members...</p>
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Full Name</th>
+                        <th>Gender</th>
+                        <th>Phone</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="membersTableBody">
+                    <tr>
+                        <td colspan="5">Loading members...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- SUPABASE -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- PROJECT FILES -->
 <script src="config.js"></script>
 <script src="members.js"></script>
 
