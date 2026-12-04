@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,16 +7,13 @@
 <link rel="stylesheet" href="style.css">
 
 <style>
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
     margin: 0;
     background: #f3f6fb;
     color: #1e293b;
     font-family: Arial, sans-serif;
-    display: block;
     min-height: 100vh;
     padding: 15px;
 }
@@ -36,9 +32,7 @@ body {
     margin-bottom: 20px;
 }
 
-.member-header h1 {
-    margin: 0 0 8px;
-}
+.member-header h1 { margin: 0 0 8px; }
 
 .member-header a {
     color: white;
@@ -68,17 +62,14 @@ body {
     color: white;
 }
 
-.panel,
-.list-container {
+.panel, .list-container {
     background: white;
     padding: 22px;
     border-radius: 12px;
     border: 1px solid #e2e8f0;
 }
 
-.hidden {
-    display: none !important;
-}
+.hidden { display: none !important; }
 
 .member-section {
     margin: 28px 0 18px;
@@ -125,9 +116,7 @@ body {
     cursor: pointer;
 }
 
-.action-button:hover {
-    background: #102b50;
-}
+.action-button:hover { background: #102b50; }
 
 #cancelEdit {
     background: #64748b;
@@ -165,15 +154,13 @@ thead {
     color: white;
 }
 
-th,
-td {
+th, td {
     padding: 13px;
     text-align: left;
     border-bottom: 1px solid #e2e8f0;
 }
 
-.child-card,
-.family-card {
+.child-card, .family-card {
     border: 1px solid #cbd5e1;
     border-radius: 9px;
     padding: 15px;
@@ -181,9 +168,7 @@ td {
     background: #f8fafc;
 }
 
-.remove-child {
-    background: #dc2626;
-}
+.remove-child { background: #dc2626; }
 
 #memberCount {
     color: #176b87;
@@ -201,9 +186,7 @@ td {
     text-decoration: underline;
 }
 
-.family-name-button:hover {
-    color: #102b50;
-}
+.family-name-button:hover { color: #102b50; }
 
 .family-detail-heading {
     color: #102b50;
@@ -216,31 +199,14 @@ td {
     color: #334155;
 }
 
-.back-button {
-    margin-bottom: 15px;
-}
+.back-button { margin-bottom: 15px; }
 
 @media(max-width:650px) {
-    .member-container {
-        padding: 8px;
-    }
-
-    .member-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .member-header {
-        padding: 18px;
-    }
-
-    .panel,
-    .list-container {
-        padding: 12px;
-    }
-
-    .tab-button {
-        flex: 1;
-    }
+    .member-container { padding: 8px; }
+    .member-grid { grid-template-columns: 1fr; }
+    .member-header { padding: 18px; }
+    .panel, .list-container { padding: 12px; }
+    .tab-button { flex: 1; }
 }
 </style>
 </head>
@@ -336,9 +302,7 @@ td {
 <!-- WIFE INFORMATION -->
 <div id="spouseSection" class="hidden">
 
-    <h3 class="member-section">
-        2. Wife Information
-    </h3>
+    <h3 class="member-section">2. Wife Information</h3>
 
     <div class="member-grid">
 
@@ -405,9 +369,7 @@ td {
 </div>
 
 <!-- CHRISTIAN LIFE -->
-<h3 class="member-section">
-    3. Christian Life Information
-</h3>
+<h3 class="member-section">3. Christian Life Information</h3>
 
 <div class="member-grid">
 
@@ -446,154 +408,3 @@ td {
     </div>
 
 </div>
-
-<!-- CHILDREN -->
-<h3 class="member-section">
-    4. Children Information
-</h3>
-
-<p>Enter each child's information separately.</p>
-
-<div id="childrenContainer"></div>
-
-<button type="button"
-    id="addChild"
-    class="action-button">
-    + ADD CHILD
-</button>
-
-<!-- FAMILY -->
-<h3 class="member-section">
-    5. Family Information
-</h3>
-
-<div class="member-grid">
-
-    <div class="member-field">
-        <label>Relationship</label>
-        <select id="relationship">
-            <option value="">Select Relationship</option>
-            <option value="Head">Head</option>
-            <option value="Spouse">Spouse</option>
-            <option value="Child">Child</option>
-            <option value="Other">Other</option>
-        </select>
-    </div>
-
-    <div class="member-field">
-        <label>Registration Date *</label>
-        <input type="date" id="registration_date" required>
-    </div>
-
-</div>
-
-<p>
-    <input type="checkbox" id="is_family_head" checked>
-    <label for="is_family_head">Is Family Head?</label>
-</p>
-
-<!-- EMERGENCY CONTACT -->
-<h3 class="member-section">
-    6. Emergency Contact
-</h3>
-
-<div class="member-grid">
-
-    <div class="member-field">
-        <label>Emergency Contact Name</label>
-        <input id="emergency_contact_name">
-    </div>
-
-    <div class="member-field">
-        <label>Emergency Contact Phone</label>
-        <input type="tel" id="emergency_contact_phone">
-    </div>
-
-</div>
-
-<button type="submit"
-    id="saveMember"
-    class="action-button">
-    SAVE MEMBER
-</button>
-
-<button type="button"
-    id="cancelEdit"
-    class="action-button hidden">
-    CANCEL EDIT
-</button>
-
-<p id="memberMessage"></p>
-
-</form>
-</section>
-
-<!-- MEMBERS FILE -->
-<section id="membersFileView"
-    class="list-container hidden">
-
-    <h2 class="member-section">
-        Members File – Family List
-    </h2>
-
-    <p>
-        Click a family name to view complete family information.
-    </p>
-
-    <input
-        type="search"
-        id="memberSearch"
-        class="search-box"
-        placeholder="Search family name or address..."
-    >
-
-    <p id="memberCount">Loading families...</p>
-
-    <!-- FAMILY LIST -->
-    <div id="familyListView">
-
-        <div class="table-wrapper">
-
-            <table>
-                <thead>
-                    <tr>
-                        <th>Family Name</th>
-                        <th>Address</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-
-                <tbody id="membersTableBody">
-                    <tr>
-                        <td colspan="3">Loading families...</td>
-                    </tr>
-                </tbody>
-            </table>
-
-        </div>
-    </div>
-
-    <!-- FAMILY DETAILS -->
-    <div id="familyDetailsView" class="hidden">
-
-        <button
-            type="button"
-            id="backToFamilies"
-            class="action-button back-button">
-            ← BACK TO FAMILIES
-        </button>
-
-        <div id="familyDetailsContent"></div>
-
-    </div>
-
-</section>
-
-</main>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<script src="members.js"></script>
-
-</body>
-</html>
