@@ -1,0 +1,960 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WGWLAD | Financial Management</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 15px;
+    background: #f3f6fb;
+    color: #1e293b;
+    font-family: Arial, sans-serif;
+}
+
+.finance-container {
+    max-width: 1250px;
+    margin: 20px auto;
+}
+
+.finance-header {
+    background: linear-gradient(120deg, #102b50, #176b87);
+    color: white;
+    padding: 25px;
+    border-radius: 14px;
+}
+
+.finance-header a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.finance-header h1 {
+    margin: 0 0 8px;
+}
+
+.finance-tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.tab-button {
+    padding: 13px 20px;
+    border: 0;
+    border-radius: 8px;
+    background: #cbd5e1;
+    color: #102b50;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.tab-button.active {
+    background: #176b87;
+    color: white;
+}
+
+.panel {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    margin-bottom: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.summary-card {
+    padding: 22px;
+    border-radius: 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.summary-card h3 {
+    margin: 0 0 12px;
+    color: #475569;
+    font-size: 15px;
+}
+
+.summary-card p {
+    margin: 0;
+    font-size: 24px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.income-color {
+    border-left: 5px solid #16a34a;
+}
+
+.expense-color {
+    border-left: 5px solid #dc2626;
+}
+
+.balance-color {
+    border-left: 5px solid #176b87;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-field label {
+    font-weight: bold;
+    color: #334155;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+    background: white;
+}
+
+.form-field textarea {
+    min-height: 80px;
+    resize: vertical;
+}
+
+.action-button {
+    padding: 12px 22px;
+    margin-top: 18px;
+    border: 0;
+    border-radius: 7px;
+    background: #176b87;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.action-button:hover {
+    background: #102b50;
+}
+
+.income-button {
+    background: #15803d;
+}
+
+.expense-button {
+    background: #dc2626;
+}
+
+.danger-button {
+    background: #dc2626;
+    padding: 8px 12px;
+    margin: 0;
+}
+
+.search-box {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    margin: 12px 0;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 15px 0;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+thead {
+    background: #102b50;
+    color: white;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.status-income {
+    color: #15803d;
+    font-weight: bold;
+}
+
+.status-expense {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.message {
+    margin-top: 15px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.section-title {
+    color: #102b50;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10px;
+}
+
+@media(max-width:700px) {
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-grid,
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 14px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .finance-header a,
+    .finance-tabs,
+    .no-print,
+    .action-button,
+    #financeMessage {
+        display: none !important;
+    }
+
+    .panel {
+        border: none;
+    }
+
+    .finance-container {
+        max-width: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<main class="finance-container">
+
+<header class="finance-header">
+    <h1>WGWLAD</h1>
+    <h2>Financial Management</h2>
+    <p>Church Income and Expense Management System</p>
+    <a href="dashboard.html">← Back to Dashboard</a>
+</header>
+
+<nav class="finance-tabs no-print">
+
+    <button class="tab-button active"
+        type="button" id="dashboardTab">
+        Dashboard
+    </button>
+
+    <button class="tab-button"
+        type="button" id="incomeTab">
+        Record Income
+    </button>
+
+    <button class="tab-button"
+        type="button" id="expenseTab">
+        Record Expense
+    </button>
+
+    <button class="tab-button"
+        type="button" id="historyTab">
+        Transaction History
+    </button>
+
+</nav>
+
+<!-- DASHBOARD -->
+<section id="dashboardView">
+
+    <div class="summary-grid">
+
+        <div class="summary-card income-color">
+            <h3>Total Income</h3>
+            <p id="totalIncome">ETB 0.00</p>
+        </div>
+
+        <div class="summary-card expense-color">
+            <h3>Total Expense</h3>
+            <p id="totalExpense">ETB 0.00</p>
+        </div>
+
+        <div class="summary-card balance-color">
+            <h3>Current Balance</h3>
+            <p id="currentBalance">ETB 0.00</p>
+        </div>
+
+    </div>
+
+    <div class="panel">
+        <h2 class="section-title">Financial Summary</h2>
+        <p id="summaryMessage">Loading financial records...</p>
+
+        <button class="action-button no-print"
+            type="button" id="refreshFinance">
+            REFRESH DATA
+        </button>
+
+        <button class="action-button no-print"
+            type="button" id="printDashboard">
+            PRINT REPORT
+        </button>
+    </div>
+
+</section>
+
+<!-- INCOME FORM -->
+<section id="incomeView" class="panel hidden">
+
+    <h2 class="section-title">Record New Income</h2>
+
+    <form id="incomeForm">
+
+        <div class="form-grid">
+
+            <div class="form-field">
+                <label>Income Category *</label>
+                <select id="income_category" required>
+                    <option value="">Select Category</option>
+                    <option value="Tithe">Tithe</option>
+                    <option value="Offering">Offering</option>
+                    <option value="Special Donation">Special Donation</option>
+                    <option value="Contribution">Contribution</option>
+                    <option value="Other Income">Other Income</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label>Amount (ETB) *</label>
+                <input type="number"
+                    id="income_amount"
+                    min="0.01"
+                    step="0.01"
+                    required>
+            </div>
+
+            <div class="form-field">
+                <label>Payer Name</label>
+                <input id="payer_name">
+            </div>
+
+            <div class="form-field">
+                <label>Payment Method</label>
+                <select id="income_payment_method">
+                    <option value="">Select Method</option>
+                    <option value="Cash">Cash</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                    <option value="Mobile Banking">Mobile Banking</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label>Reference Number</label>
+                <input id="income_reference">
+            </div>
+
+            <div class="form-field">
+                <label>Transaction Date *</label>
+                <input type="date"
+                    id="income_date"
+                    required>
+            </div>
+
+            <div class="form-field" style="grid-column:1/-1">
+                <label>Description</label>
+                <textarea id="income_description"></textarea>
+            </div>
+
+        </div>
+
+        <button type="submit"
+            class="action-button income-button">
+            SAVE INCOME
+        </button>
+
+    </form>
+
+    <p id="incomeMessage" class="message"></p>
+
+</section>
+
+<!-- EXPENSE FORM -->
+<section id="expenseView" class="panel hidden">
+
+    <h2 class="section-title">Record New Expense</h2>
+
+    <form id="expenseForm">
+
+        <div class="form-grid">
+
+            <div class="form-field">
+                <label>Expense Category *</label>
+                <select id="expense_category" required>
+                    <option value="">Select Category</option>
+                    <option value="Staff Salary">Staff Salary</option>
+                    <option value="Utilities">Utilities</option>
+                    <option value="Church Service">Church Service</option>
+                    <option value="Poor Support">Poor Support</option>
+                    <option value="Program Expense">Program Expense</option>
+                    <option value="Rent">Rent</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Other Expense">Other Expense</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label>Amount (ETB) *</label>
+                <input type="number"
+                    id="expense_amount"
+                    min="0.01"
+                    step="0.01"
+                    required>
+            </div>
+
+            <div class="form-field">
+                <label>Recipient Name</label>
+                <input id="recipient_name">
+            </div>
+
+            <div class="form-field">
+                <label>Payment Method</label>
+                <select id="expense_payment_method">
+                    <option value="">Select Method</option>
+                    <option value="Cash">Cash</option>
+                    <option value="Bank Transfer">Bank Transfer</option>
+                    <option value="Mobile Banking">Mobile Banking</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-field">
+                <label>Reference Number</label>
+                <input id="expense_reference">
+            </div>
+
+            <div class="form-field">
+                <label>Transaction Date *</label>
+                <input type="date"
+                    id="expense_date"
+                    required>
+            </div>
+
+            <div class="form-field" style="grid-column:1/-1">
+                <label>Description</label>
+                <textarea id="expense_description"></textarea>
+            </div>
+
+        </div>
+
+        <button type="submit"
+            class="action-button expense-button">
+            SAVE EXPENSE
+        </button>
+
+    </form>
+
+    <p id="expenseMessage" class="message"></p>
+
+</section>
+
+<!-- TRANSACTION HISTORY -->
+<section id="historyView" class="panel hidden">
+
+    <h2 class="section-title">Transaction History</h2>
+
+    <div class="filter-grid no-print">
+
+        <div class="form-field">
+            <label>From Date</label>
+            <input type="date" id="filterFrom">
+        </div>
+
+        <div class="form-field">
+            <label>To Date</label>
+            <input type="date" id="filterTo">
+        </div>
+
+        <div class="form-field">
+            <label>Transaction Type</label>
+            <select id="filterType">
+                <option value="All">All Transactions</option>
+                <option value="Income">Income</option>
+                <option value="Expense">Expense</option>
+            </select>
+        </div>
+
+    </div>
+
+    <input type="search"
+        id="transactionSearch"
+        class="search-box no-print"
+        placeholder="Search category, name or reference...">
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Category</th>
+                    <th>Name</th>
+                    <th>Amount</th>
+                    <th>Payment</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="transactionTableBody">
+                <tr>
+                    <td colspan="7">Loading transactions...</td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+    <p id="historyMessage" class="message"></p>
+
+    <button class="action-button no-print"
+        type="button" id="printHistory">
+        PRINT HISTORY
+    </button>
+
+</section>
+
+<p id="financeMessage" class="message"></p>
+
+</main>
+
+<!-- SUPABASE -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
+<script>
+"use strict";
+
+const db = window.db;
+
+const $ = id => document.getElementById(id);
+
+let incomeRecords = [];
+let expenseRecords = [];
+
+const views = {
+    dashboard: $("dashboardView"),
+    income: $("incomeView"),
+    expense: $("expenseView"),
+    history: $("historyView")
+};
+
+const tabs = {
+    dashboard: $("dashboardTab"),
+    income: $("incomeTab"),
+    expense: $("expenseTab"),
+    history: $("historyTab")
+};
+
+function showView(name) {
+    Object.keys(views).forEach(key => {
+        views[key].classList.toggle("hidden", key !== name);
+        tabs[key].classList.toggle("active", key === name);
+    });
+
+    if (name === "history") {
+        renderTransactions();
+    }
+}
+
+Object.keys(tabs).forEach(key => {
+    tabs[key].addEventListener("click", () => showView(key));
+});
+
+function money(value) {
+    return "ETB " + Number(value || 0).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+}
+
+function showMessage(elementId, message, success = false) {
+    const element = $(elementId);
+    element.textContent = message;
+    element.style.color = success ? "#15803d" : "#dc2626";
+}
+
+function localDate() {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+    return `${year}-${month}-${day}`;
+}
+
+$("income_date").value = localDate();
+$("expense_date").value = localDate();
+
+async function checkAccess() {
+    if (!db || !db.auth) {
+        $("financeMessage").textContent =
+            "Database connection not found. Check config.js.";
+        throw new Error("Supabase client missing");
+    }
+
+    const { data, error } = await db.auth.getUser();
+
+    if (error || !data.user) {
+        window.location.href = "index.html";
+        throw new Error("Please log in first.");
+    }
+
+    return data.user;
+}
+
+async function loadFinance() {
+    try {
+        const { data: income, error: incomeError } =
+            await db.from("income")
+                .select("*")
+                .order("transaction_date", { ascending: false });
+
+        if (incomeError) throw incomeError;
+
+        const { data: expenses, error: expenseError } =
+            await db.from("expenses")
+                .select("*")
+                .order("transaction_date", { ascending: false });
+
+        if (expenseError) throw expenseError;
+
+        incomeRecords = income || [];
+        expenseRecords = expenses || [];
+
+        updateDashboard();
+        renderTransactions();
+
+    } catch (error) {
+        console.error(error);
+        $("summaryMessage").textContent =
+            "Unable to load financial records: " + error.message;
+        showMessage("financeMessage", error.message);
+    }
+}
+
+function updateDashboard() {
+    const totalIncome = incomeRecords.reduce(
+        (sum, item) => sum + Number(item.amount || 0), 0
+    );
+
+    const totalExpense = expenseRecords.reduce(
+        (sum, item) => sum + Number(item.amount || 0), 0
+    );
+
+    const balance = totalIncome - totalExpense;
+
+    $("totalIncome").textContent = money(totalIncome);
+    $("totalExpense").textContent = money(totalExpense);
+    $("currentBalance").textContent = money(balance);
+
+    $("summaryMessage").textContent =
+        "Financial records loaded successfully. " +
+        incomeRecords.length + " income records and " +
+        expenseRecords.length + " expense records.";
+}
+
+async function saveIncome(event) {
+    event.preventDefault();
+
+    const { data: userData } = await db.auth.getUser();
+
+    if (!userData.user) {
+        showMessage("incomeMessage", "Please log in again.");
+        return;
+    }
+
+    const amount = Number($("income_amount").value);
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        showMessage("incomeMessage", "Enter a valid amount.");
+        return;
+    }
+
+    const record = {
+        income_category: $("income_category").value,
+        amount,
+        payer_name: $("payer_name").value.trim() || null,
+        payment_method: $("income_payment_method").value || null,
+        reference_number: $("income_reference").value.trim() || null,
+        description: $("income_description").value.trim() || null,
+        transaction_date: $("income_date").value,
+        recorded_by: userData.user.id
+    };
+
+    const button = $("incomeForm").querySelector("button[type=submit]");
+    button.disabled = true;
+    button.textContent = "SAVING...";
+
+    try {
+        const { error } = await db.from("income").insert(record);
+        if (error) throw error;
+
+        $("incomeForm").reset();
+        $("income_date").value = localDate();
+
+        showMessage("incomeMessage", "Income saved successfully.", true);
+        await loadFinance();
+
+    } catch (error) {
+        console.error(error);
+        showMessage("incomeMessage", error.message);
+    } finally {
+        button.disabled = false;
+        button.textContent = "SAVE INCOME";
+    }
+}
+
+async function saveExpense(event) {
+    event.preventDefault();
+
+    const { data: userData } = await db.auth.getUser();
+
+    if (!userData.user) {
+        showMessage("expenseMessage", "Please log in again.");
+        return;
+    }
+
+    const amount = Number($("expense_amount").value);
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        showMessage("expenseMessage", "Enter a valid amount.");
+        return;
+    }
+
+    const record = {
+        expense_category: $("expense_category").value,
+        amount,
+        recipient_name: $("recipient_name").value.trim() || null,
+        payment_method: $("expense_payment_method").value || null,
+        reference_number: $("expense_reference").value.trim() || null,
+        description: $("expense_description").value.trim() || null,
+        transaction_date: $("expense_date").value,
+        recorded_by: userData.user.id
+    };
+
+    const button = $("expenseForm").querySelector("button[type=submit]");
+    button.disabled = true;
+    button.textContent = "SAVING...";
+
+    try {
+        const { error } = await db.from("expenses").insert(record);
+        if (error) throw error;
+
+        $("expenseForm").reset();
+        $("expense_date").value = localDate();
+
+        showMessage("expenseMessage", "Expense saved successfully.", true);
+        await loadFinance();
+
+    } catch (error) {
+        console.error(error);
+        showMessage("expenseMessage", error.message);
+    } finally {
+        button.disabled = false;
+        button.textContent = "SAVE EXPENSE";
+    }
+}
+
+function renderTransactions() {
+    const tbody = $("transactionTableBody");
+
+    const search = $("transactionSearch").value.toLowerCase();
+    const type = $("filterType").value;
+    const from = $("filterFrom").value;
+    const to = $("filterTo").value;
+
+    let records = [
+        ...incomeRecords.map(item => ({
+            ...item,
+            type: "Income",
+            category: item.income_category,
+            person: item.payer_name,
+            id: item.income_id
+        })),
+        ...expenseRecords.map(item => ({
+            ...item,
+            type: "Expense",
+            category: item.expense_category,
+            person: item.recipient_name,
+            id: item.expense_id
+        }))
+    ];
+
+    records = records.filter(item => {
+        const text = [
+            item.category,
+            item.person,
+            item.reference_number,
+            item.description
+        ].join(" ").toLowerCase();
+
+        if (type !== "All" && item.type !== type) return false;
+        if (from && item.transaction_date < from) return false;
+        if (to && item.transaction_date > to) return false;
+        return text.includes(search);
+    });
+
+    records.sort((a, b) =>
+        String(b.transaction_date).localeCompare(String(a.transaction_date))
+    );
+
+    if (!records.length) {
+        tbody.innerHTML =
+            '<tr><td colspan="7">No transactions found.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = records.map(item => {
+        const isIncome = item.type === "Income";
+        const safeId = String(item.id).replace(/[^a-zA-Z0-9-]/g, "");
+
+        return `
+        <tr>
+            <td>${escapeHTML(item.transaction_date || "")}</td>
+            <td class="${isIncome ? "status-income" : "status-expense"}">
+                ${item.type}
+            </td>
+            <td>${escapeHTML(item.category || "")}</td>
+            <td>${escapeHTML(item.person || "-")}</td>
+            <td>${money(item.amount)}</td>
+            <td>${escapeHTML(item.payment_method || "-")}</td>
+            <td class="no-print">
+                <button class="action-button danger-button"
+                    type="button"
+                    data-type="${item.type}"
+                    data-id="${safeId}">
+                    Delete
+                </button>
+            </td>
+        </tr>`;
+    }).join("");
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+async function deleteTransaction(type, id) {
+    const confirmed = confirm(
+        "Are you sure you want to delete this financial record?"
+    );
+
+    if (!confirmed) return;
+
+    try {
+        const table = type === "Income" ? "income" : "expenses";
+        const column = type === "Income" ? "income_id" : "expense_id";
+
+        const { error } = await db.from(table)
+            .delete()
+            .eq(column, id);
+
+        if (error) throw error;
+
+        await loadFinance();
+        showMessage("historyMessage", "Record deleted.", true);
+
+    } catch (error) {
+        console.error(error);
+        showMessage("historyMessage", error.message);
+    }
+}
+
+$("incomeForm").addEventListener("submit", saveIncome);
+$("expenseForm").addEventListener("submit", saveExpense);
+
+$("refreshFinance").addEventListener("click", loadFinance);
+
+$("printDashboard").addEventListener("click", () => window.print());
+$("printHistory").addEventListener("click", () => window.print());
+
+["transactionSearch", "filterFrom", "filterTo", "filterType"]
+    .forEach(id => {
+        $(id).addEventListener("input", renderTransactions);
+        $(id).addEventListener("change", renderTransactions);
+    });
+
+$("transactionTableBody").addEventListener("click", event => {
+    const button = event.target.closest("button[data-id]");
+    if (!button) return;
+
+    deleteTransaction(button.dataset.type, button.dataset.id);
+});
+
+async function initializeFinance() {
+    try {
+        await checkAccess();
+        await loadFinance();
+    } catch (error) {
+        console.error(error);
+    }
+}
+
+initializeFinance();
+</script>
+
+</body>
+</html>
