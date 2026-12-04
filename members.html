@@ -1,13 +1,17 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WGWLAD | Member Management</title>
+
 <link rel="stylesheet" href="style.css">
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -33,7 +37,9 @@ body {
     margin-bottom: 20px;
 }
 
-.member-header h1 { margin: 0 0 8px; }
+.member-header h1 {
+    margin: 0 0 8px;
+}
 
 .member-header a {
     color: white;
@@ -63,14 +69,18 @@ body {
     color: white;
 }
 
-.panel, .list-container {
+.panel,
+.list-container {
     background: white;
     padding: 22px;
     border-radius: 12px;
     border: 1px solid #e2e8f0;
 }
 
-.hidden { display: none !important; }
+/* IMPORTANT: inline display from JavaScript can override this */
+.hidden {
+    display: none;
+}
 
 .member-section {
     margin: 28px 0 18px;
@@ -117,7 +127,9 @@ body {
     cursor: pointer;
 }
 
-.action-button:hover { background: #102b50; }
+.action-button:hover {
+    background: #102b50;
+}
 
 #cancelEdit {
     background: #64748b;
@@ -155,13 +167,15 @@ thead {
     color: white;
 }
 
-th, td {
+th,
+td {
     padding: 13px;
     text-align: left;
     border-bottom: 1px solid #e2e8f0;
 }
 
-.child-card, .family-card {
+.child-card,
+.family-card {
     border: 1px solid #cbd5e1;
     border-radius: 9px;
     padding: 15px;
@@ -169,7 +183,9 @@ th, td {
     background: #f8fafc;
 }
 
-.remove-child { background: #dc2626; }
+.remove-child {
+    background: #dc2626;
+}
 
 #memberCount {
     color: #176b87;
@@ -187,7 +203,9 @@ th, td {
     text-decoration: underline;
 }
 
-.family-name-button:hover { color: #102b50; }
+.family-name-button:hover {
+    color: #102b50;
+}
 
 .family-detail-heading {
     color: #102b50;
@@ -200,14 +218,31 @@ th, td {
     color: #334155;
 }
 
-.back-button { margin-bottom: 15px; }
+.back-button {
+    margin-bottom: 15px;
+}
 
 @media(max-width:650px) {
-    .member-container { padding: 8px; }
-    .member-grid { grid-template-columns: 1fr; }
-    .member-header { padding: 18px; }
-    .panel, .list-container { padding: 12px; }
-    .tab-button { flex: 1; }
+    .member-container {
+        padding: 8px;
+    }
+
+    .member-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .member-header {
+        padding: 18px;
+    }
+
+    .panel,
+    .list-container {
+        padding: 12px;
+    }
+
+    .tab-button {
+        flex: 1;
+    }
 }
 </style>
 </head>
@@ -216,343 +251,349 @@ th, td {
 
 <main class="member-container">
 
-<header class="member-header">
-    <h1>WGWLAD</h1>
-    <h2>Member Management</h2>
-    <p>Church Member Registration and Management System</p>
-    <a href="dashboard.html">← Back to Dashboard</a>
-</header>
-
-<nav class="page-tabs">
-    <button type="button"
-        class="tab-button active"
-        id="registrationTab">
-        Registration
-    </button>
-
-    <button type="button"
-        class="tab-button"
-        id="membersFileTab">
-        Members File
-    </button>
-</nav>
-
-<!-- REGISTRATION VIEW -->
-<section id="registrationView" class="panel">
-
-<form id="memberForm">
-
-<h3 class="member-section">
-    1. Husband / Main Member Information
-</h3>
-
-<div class="member-grid">
-
-    <div class="member-field">
-        <label>First Name *</label>
-        <input id="first_name" required>
-    </div>
-
-    <div class="member-field">
-        <label>Father Name *</label>
-        <input id="father_name" required>
-    </div>
-
-    <div class="member-field">
-        <label>Grandfather Name</label>
-        <input id="grandfather_name">
-    </div>
-
-    <div class="member-field">
-        <label>Gender *</label>
-        <select id="gender" required>
-            <option value="">Select Gender</option>
-            <option value="Male">Male</option>
-            <option value="Female">Female</option>
-        </select>
-    </div>
-
-    <div class="member-field">
-        <label>Birth Date</label>
-        <input type="date" id="birth_date">
-    </div>
-
-    <div class="member-field">
-        <label>Phone Number</label>
-        <input type="tel" id="phone">
-    </div>
-
-    <div class="member-field">
-        <label>Address</label>
-        <input id="address">
-    </div>
-
-    <div class="member-field">
-        <label>Marital Status</label>
-        <select id="marital_status">
-            <option value="">Select Status</option>
-            <option value="Single">Single</option>
-            <option value="Married">Married</option>
-            <option value="Divorced">Divorced</option>
-            <option value="Widowed">Widowed</option>
-        </select>
-    </div>
-
-</div>
-
-<!-- WIFE INFORMATION -->
-<div id="spouseSection" class="hidden">
-
-    <h3 class="member-section">2. Wife Information</h3>
-
-    <div class="member-grid">
-
-        <div class="member-field">
-            <label>Wife First Name *</label>
-            <input id="wife_first_name">
-        </div>
-
-        <div class="member-field">
-            <label>Wife Father Name *</label>
-            <input id="wife_father_name">
-        </div>
-
-        <div class="member-field">
-            <label>Wife Grandfather Name</label>
-            <input id="wife_grandfather_name">
-        </div>
-
-        <div class="member-field">
-            <label>Wife Birth Date</label>
-            <input type="date" id="wife_birth_date">
-        </div>
-
-        <div class="member-field">
-            <label>Wife Phone</label>
-            <input type="tel" id="wife_phone">
-        </div>
-
-        <div class="member-field">
-            <label>Wife Address</label>
-            <input id="wife_address">
-        </div>
-
-        <div class="member-field">
-            <label>Wife Education</label>
-            <select id="wife_education">
-                <option value="">Select Education</option>
-                <option>No Formal Education</option>
-                <option>Primary</option>
-                <option>Secondary</option>
-                <option>Certificate</option>
-                <option>Diploma</option>
-                <option>Degree</option>
-                <option>Postgraduate</option>
-            </select>
-        </div>
-
-        <div class="member-field">
-            <label>Wife Occupation</label>
-            <input id="wife_occupation">
-        </div>
-
-        <div class="member-field">
-            <label>Wife Accepted Christ Date</label>
-            <input type="date" id="wife_accepted_christ_date">
-        </div>
-
-        <div class="member-field">
-            <label>Wife Baptism Date</label>
-            <input type="date" id="wife_baptism_date">
-        </div>
-
-    </div>
-</div>
-
-<!-- CHRISTIAN LIFE -->
-<h3 class="member-section">
-    3. Christian Life Information
-</h3>
-
-<div class="member-grid">
-
-    <div class="member-field">
-        <label>Accepted Christ Date</label>
-        <input type="date" id="accepted_christ_date">
-    </div>
-
-    <div class="member-field">
-        <label>Baptism Date</label>
-        <input type="date" id="baptism_date">
-    </div>
-
-    <div class="member-field">
-        <label>Education Level</label>
-        <select id="education_level">
-            <option value="">Select Education</option>
-            <option>No Formal Education</option>
-            <option>Primary</option>
-            <option>Secondary</option>
-            <option>Certificate</option>
-            <option>Diploma</option>
-            <option>Degree</option>
-            <option>Postgraduate</option>
-        </select>
-    </div>
-
-    <div class="member-field">
-        <label>Occupation</label>
-        <input id="occupation">
-    </div>
-
-    <div class="member-field">
-        <label>Department</label>
-        <input id="department">
-    </div>
-
-</div>
-<!-- ADDITIONAL MEMBER INFORMATION -->
-
-<h3 class="member-section">
-    4. Family and Emergency Information
-</h3>
-
-<div class="member-grid">
-
-    <div class="member-field">
-        <label>Relationship</label>
-        <input id="relationship" placeholder="e.g. Head of Family">
-    </div>
-
-    <div class="member-field">
-        <label>Registration Date</label>
-        <input type="date" id="registration_date">
-    </div>
-
-    <div class="member-field">
-        <label>Emergency Contact Name</label>
-        <input id="emergency_contact_name">
-    </div>
-
-    <div class="member-field">
-        <label>Emergency Contact Phone</label>
-        <input id="emergency_contact_phone">
-    </div>
-
-</div>
-
-<div style="margin-top:20px;">
-    <label>
-        <input type="checkbox" id="is_family_head" checked>
-        Is Family Head
-    </label>
-</div>
-
-<!-- CHILDREN INFORMATION -->
-
-<h3 class="member-section">
-    5. Children Information
-</h3>
-
-<div id="childrenContainer"></div>
-
-<button type="button" class="action-button" id="addChild">
-    + ADD CHILD
-</button>
-
-<!-- SAVE BUTTONS -->
-
-<div style="margin-top:25px;">
-
-    <button type="submit"
-        class="action-button"
-        id="saveMember">
-        SAVE MEMBER
-    </button>
-
-    <button type="button"
-        class="action-button hidden"
-        id="cancelEdit">
-        CANCEL EDIT
-    </button>
-
-</div>
-
-<p id="memberMessage"></p>
-
-</form>
-</section>
-
-<!-- MEMBERS FILE VIEW -->
-
-<section id="membersFileView" class="hidden">
-
-    <div id="familyListView" class="list-container">
-
-        <h2>Members File</h2>
-
-        <p id="memberCount">
-            Total Families: 0
-        </p>
-
-        <input
-            type="search"
-            id="memberSearch"
-            class="search-box"
-            placeholder="Search family name, member or phone..."
-        >
-
-        <div class="table-wrapper">
-
-            <table>
-
-                <thead>
-                    <tr>
-                        <th>Family Name</th>
-                        <th>Address</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-
-                <tbody id="membersTableBody">
-                    <tr>
-                        <td colspan="3">
-                            Loading families...
-                        </td>
-                    </tr>
-                </tbody>
-
-            </table>
-
-        </div>
-
-    </div>
-
-    <!-- FAMILY DETAILS -->
-
-    <div id="familyDetailsView"
-        class="list-container hidden">
-
-        <button
-            type="button"
-            id="backToFamilies"
-            class="action-button back-button">
-
-            ← BACK TO FAMILIES
-
+    <!-- HEADER -->
+    <header class="member-header">
+        <h1>WGWLAD</h1>
+        <h2>Member Management</h2>
+        <p>Church Member Registration and Management System</p>
+        <a href="dashboard.html">← Back to Dashboard</a>
+    </header>
+
+    <!-- PAGE TABS -->
+    <nav class="page-tabs">
+
+        <button type="button"
+            class="tab-button active"
+            id="registrationTab">
+            Registration
         </button>
 
-        <div id="familyDetailsContent"></div>
+        <button type="button"
+            class="tab-button"
+            id="membersFileTab">
+            Members File
+        </button>
 
-    </div>
+    </nav>
 
-</section>
+    <!-- REGISTRATION VIEW -->
+    <section id="registrationView" class="panel">
+
+        <form id="memberForm">
+
+            <!-- MAIN MEMBER -->
+            <h3 class="member-section">
+                1. Husband / Main Member Information
+            </h3>
+
+            <div class="member-grid">
+
+                <div class="member-field">
+                    <label>First Name *</label>
+                    <input id="first_name" required>
+                </div>
+
+                <div class="member-field">
+                    <label>Father Name *</label>
+                    <input id="father_name" required>
+                </div>
+
+                <div class="member-field">
+                    <label>Grandfather Name</label>
+                    <input id="grandfather_name">
+                </div>
+
+                <div class="member-field">
+                    <label>Gender *</label>
+                    <select id="gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+
+                <div class="member-field">
+                    <label>Birth Date</label>
+                    <input type="date" id="birth_date">
+                </div>
+
+                <div class="member-field">
+                    <label>Phone Number</label>
+                    <input type="tel" id="phone">
+                </div>
+
+                <div class="member-field">
+                    <label>Address</label>
+                    <input id="address">
+                </div>
+
+                <div class="member-field">
+                    <label>Marital Status</label>
+                    <select id="marital_status">
+                        <option value="">Select Status</option>
+                        <option value="Single">Single</option>
+                        <option value="Married">Married</option>
+                        <option value="Divorced">Divorced</option>
+                        <option value="Widowed">Widowed</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <!-- WIFE INFORMATION -->
+            <div id="spouseSection" class="hidden">
+
+                <h3 class="member-section">
+                    2. Wife Information
+                </h3>
+
+                <div class="member-grid">
+
+                    <div class="member-field">
+                        <label>Wife First Name *</label>
+                        <input id="wife_first_name">
+                    </div>
+
+                    <div class="member-field">
+                        <label>Wife Father Name *</label>
+                        <input id="wife_father_name">
+                    </div>
+
+                    <div class="member-field">
+                        <label>Wife Grandfather Name</label>
+                        <input id="wife_grandfather_name">
+                    </div>
+
+                    <div class="member-field">
+                        <label>Wife Birth Date</label>
+                        <input type="date" id="wife_birth_date">
+                    </div>
+
+                    <div class="member-field">
+                        <label>Wife Phone</label>
+                        <input type="tel" id="wife_phone">
+                    </div>
+
+                    <div class="member-field">
+                        <label>Wife Address</label>
+                        <input id="wife_address">
+                    </div>
+
+                    <div class="member-field">
+                        <label>Wife Education</label>
+                        <select id="wife_education">
+                            <option value="">Select Education</option>
+                            <option>No Formal Education</option>
+                            <option>Primary</option>
+                            <option>Secondary</option>
+                            <option>Certificate</option>
+                            <option>Diploma</option>
+                            <option>Degree</option>
+                            <option>Postgraduate</option>
+                        </select>
+                    </div>
+
+                    <div class="member-field">
+                        <label>Wife Occupation</label>
+                        <input id="wife_occupation">
+                    </div>
+
+                    <div class="member-field">
+                        <label>Wife Accepted Christ Date</label>
+                        <input type="date" id="wife_accepted_christ_date">
+                    </div>
+
+                    <div class="member-field">
+                        <label>Wife Baptism Date</label>
+                        <input type="date" id="wife_baptism_date">
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CHRISTIAN LIFE -->
+            <h3 class="member-section">
+                3. Christian Life Information
+            </h3>
+
+            <div class="member-grid">
+
+                <div class="member-field">
+                    <label>Accepted Christ Date</label>
+                    <input type="date" id="accepted_christ_date">
+                </div>
+
+                <div class="member-field">
+                    <label>Baptism Date</label>
+                    <input type="date" id="baptism_date">
+                </div>
+
+                <div class="member-field">
+                    <label>Education Level</label>
+                    <select id="education_level">
+                        <option value="">Select Education</option>
+                        <option>No Formal Education</option>
+                        <option>Primary</option>
+                        <option>Secondary</option>
+                        <option>Certificate</option>
+                        <option>Diploma</option>
+                        <option>Degree</option>
+                        <option>Postgraduate</option>
+                    </select>
+                </div>
+
+                <div class="member-field">
+                    <label>Occupation</label>
+                    <input id="occupation">
+                </div>
+
+                <div class="member-field">
+                    <label>Department</label>
+                    <input id="department">
+                </div>
+
+            </div>
+
+            <!-- FAMILY AND EMERGENCY -->
+            <h3 class="member-section">
+                4. Family and Emergency Information
+            </h3>
+
+            <div class="member-grid">
+
+                <div class="member-field">
+                    <label>Relationship</label>
+                    <input id="relationship"
+                        placeholder="e.g. Head of Family">
+                </div>
+
+                <div class="member-field">
+                    <label>Registration Date</label>
+                    <input type="date" id="registration_date">
+                </div>
+
+                <div class="member-field">
+                    <label>Emergency Contact Name</label>
+                    <input id="emergency_contact_name">
+                </div>
+
+                <div class="member-field">
+                    <label>Emergency Contact Phone</label>
+                    <input id="emergency_contact_phone">
+                </div>
+
+            </div>
+
+            <div style="margin-top:20px;">
+                <label>
+                    <input type="checkbox"
+                        id="is_family_head"
+                        checked>
+                    Is Family Head
+                </label>
+            </div>
+
+            <!-- CHILDREN -->
+            <h3 class="member-section">
+                5. Children Information
+            </h3>
+
+            <div id="childrenContainer"></div>
+
+            <button type="button"
+                class="action-button"
+                id="addChild">
+                + ADD CHILD
+            </button>
+
+            <!-- SAVE -->
+            <div style="margin-top:25px;">
+
+                <button type="submit"
+                    class="action-button"
+                    id="saveMember">
+                    SAVE MEMBER
+                </button>
+
+                <button type="button"
+                    class="action-button hidden"
+                    id="cancelEdit">
+                    CANCEL EDIT
+                </button>
+
+            </div>
+
+            <p id="memberMessage"></p>
+
+        </form>
+    </section>
+
+    <!-- MEMBERS FILE -->
+    <section id="membersFileView" class="hidden">
+
+        <div id="familyListView" class="list-container">
+
+            <h2>Members File</h2>
+
+            <p id="memberCount">
+                Total Families: 0
+            </p>
+
+            <input type="search"
+                id="memberSearch"
+                class="search-box"
+                placeholder="Search family name, member or phone...">
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Family Name</th>
+                            <th>Address</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="membersTableBody">
+                        <tr>
+                            <td colspan="3">
+                                Loading families...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+
+            </div>
+        </div>
+
+        <!-- FAMILY DETAILS -->
+        <div id="familyDetailsView"
+            class="list-container hidden">
+
+            <button type="button"
+                id="backToFamilies"
+                class="action-button back-button">
+                ← BACK TO FAMILIES
+            </button>
+
+            <div id="familyDetailsContent"></div>
+
+        </div>
+
+    </section>
 
 </main>
 
-<!-- JAVASCRIPT FILES -->
+<!-- SUPABASE LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<!-- DATABASE CONFIGURATION -->
 <script src="config.js"></script>
+
+<!-- MEMBERS MANAGEMENT -->
 <script src="members.js"></script>
 
 </body>
