@@ -1,3 +1,4 @@
+
 const db = window.db;
 
 const form = document.getElementById("memberForm");
@@ -521,3 +522,372 @@ async function openFamilyDetails(familyItem) {
             });
         });
 }
+// ===============================
+// EDIT MEMBER
+// ===============================
+
+async function editMember(memberId) {
+    const { data: member, error } = await db
+        .from("members")
+        .select("*")
+        .eq("member_id", memberId)
+        .single();
+
+    if (error || !member) {
+        alert("Member information could not be loaded.");
+        return;
+    }
+
+    editingMemberId = member.member_id;
+    editingFamilyId = member.family_id;
+
+    const { data: spouse } = await db
+        .from("spouses")
+        .select("*")
+        .eq("member_id", memberId)
+        .maybeSingle();
+
+    const { data: children } = await db
+        .from("children")
+        .select("*")
+        .eq("member_id", memberId);
+
+    setValue("first_name", member.first_name);
+    setValue("father_name", member.father_name);
+    setValue("grandfather_name", member.grandfather_name);
+    setValue("gender", member.gender);
+    setValue("birth_date", member.birth_date);
+    setValue("phone", member.phone);
+    setValue("address", member.address);
+    setValue("marital_status", member.marital_status);
+
+    setValue("accepted_christ_date", member.accepted_christ_date);
+    setValue("baptism_date", member.baptism_date);
+    setValue("education_level", member.education_level);
+    setValue("occupation", member.occupation);
+    setValue("department", member.department);
+    setValue("relationship", member.relationship);
+    setValue("registration_date", member.registration_date);
+    setValue("emergency_contact_name", member.emergency_contact_name);
+    setValue("emergency_contact_phone", member.emergency_contact_phone);
+
+    const familyHead = document.getElementById("is_family_head");
+    if (familyHead) {
+        familyHead.checked = Boolean(member.is_family_head);
+    }
+
+    if (spouse) {
+        setValue("wife_first_name", spouse.full_name);
+        setValue("wife_birth_date", spouse.birth_date);
+        setValue("wife_phone", spouse.phone);
+        setValue("wife_address", spouse.address);
+        setValue("wife_education", spouse.education_level);
+        setValue("wife_occupation", spouse.occupation);
+        setValue("wife_accepted_christ_date", spouse.accepted_christ_date);
+        setValue("wife_baptism_date", spouse.baptism_date);
+
+        spouseSection.style.display = "block";
+    } else {
+        spouseSection.style.display = "none";
+    }
+
+    childrenContainer.innerHTML = "";
+
+    (children || []).forEach(child => {
+        createChildRow(child);
+    });
+
+    if (!children || children.length === 0) {
+        createChildRow();
+    }
+
+    saveButton.textContent = "Update Member";
+    cancelEditButton.style.display = "inline-block";
+
+    showView("registration");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+
+// ===============================
+// SAVE / UPDATE MEMBER
+// ===============================
+
+form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const mainName = getMainMemberName();
+
+    if (!getValue("first_name") || !getValue("father_name")) {
+        showMessage("First name and father's name are required.", "error");
+        return;
+    }
+
+    if (!mainName) {
+        showMessage("Please enter the member's name.", "error");
+        return;
+    }
+
+    saveButton.disabled = true;
+    saveButton.textContent = "Saving...";
+
+    try {
+        const memberData = {
+            first_name: getValue("first_name"),
+            father_name: getValue("father_name"),
+            grandfather_name: getValue("grandfather_name"),
+            gender: getValue("gender"),
+            birth_date: getValue("birth_date"),
+            phone: getValue("phone"),
+            address: getValue("address"),
+            accepted_christ_date: getValue("accepted_christ_date"),
+            baptism_date: getValue("baptism_date"),
+            marital_status: getValue("marital_status"),
+            education_level: getValue("education_level"),
+            occupation: getValue("occupation"),
+            relationship: getValue("relationship"),
+            registration_date: getValue("registration_date"),
+            emergency_contact_name: getValue("emergency_contact_name"),
+            emergency_contact_phone: getValue("emergency_contact_phone"),
+            is_family_head: document.getElementById("is_family_head")?.checked || false,
+            department: getValue("department")
+        };
+
+        // Create or update family record
+        let familyId = editingFamilyId;
+
+        if (familyId) {
+            const { error: familyUpdateError } = await db
+                .from("families")
+                .update({ family_name: mainName })
+                .eq("family_id", familyId);
+
+            if (familyUpdateError) throw familyUpdateError;
+
+        } else {
+            const { data: family, error: familyInsertError } = await db
+                .from("families")
+                .insert({
+                    family_name: mainName,
+                    address: memberData.address
+                })
+                .select()
+                .single();
+
+            if (familyInsertError) throw familyInsertError;
+
+            familyId = family.family_id;
+        }
+
+        memberData.family_id = familyId;
+
+        let memberId = editingMemberId;
+
+        if (editingMemberId) {
+            const { error: updateError } = await db
+                .from("members")
+                .update(memberData)
+                .eq("member_id", editingMemberId);
+
+            if (updateError) throw updateError;
+
+        } else {
+            const { data: newMember, error: insertError } = await db
+                .from("members")
+                .insert(memberData)
+                .select()
+                .single();
+
+            if (insertError) throw insertError;
+
+            memberId = newMember.member_id;
+        }
+
+        // Save spouse
+        if (getValue("marital_status") === "Married") {
+            const spouseName = getValue("wife_first_name");
+
+            if (spouseName) {
+                const spouseData = {
+                    member_id: memberId,
+                    full_name: spouseName,
+                    birth_date: getValue("wife_birth_date"),
+                    phone: getValue("wife_phone"),
+                    address: getValue("wife_address"),
+                    education_level: getValue("wife_education"),
+                    occupation: getValue("wife_occupation"),
+                    accepted_christ_date: getValue("wife_accepted_christ_date"),
+                    baptism_date: getValue("wife_baptism_date")
+                };
+
+                const { data: existingSpouse, error: spouseCheckError } = await db
+                    .from("spouses")
+                    .select("spouse_id")
+                    .eq("member_id", memberId)
+                    .maybeSingle();
+
+                if (spouseCheckError) throw spouseCheckError;
+
+                if (existingSpouse) {
+                    const { error } = await db
+                        .from("spouses")
+                        .update(spouseData)
+                        .eq("spouse_id", existingSpouse.spouse_id);
+
+                    if (error) throw error;
+
+                } else {
+                    const { error } = await db
+                        .from("spouses")
+                        .insert(spouseData);
+
+                    if (error) throw error;
+                }
+            }
+        } else {
+            const { error } = await db
+                .from("spouses")
+                .delete()
+                .eq("member_id", memberId);
+
+            if (error) throw error;
+        }
+
+        // Save children
+        const children = getChildrenFromForm();
+
+        const { error: deleteChildrenError } = await db
+            .from("children")
+            .delete()
+            .eq("member_id", memberId);
+
+        if (deleteChildrenError) throw deleteChildrenError;
+
+        if (children.length > 0) {
+            const childrenData = children.map(child => ({
+                member_id: memberId,
+                full_name: child.full_name,
+                gender: child.gender,
+                birth_date: child.birth_date,
+                education_level: child.education_level
+            }));
+
+            const { error: childInsertError } = await db
+                .from("children")
+                .insert(childrenData);
+
+            if (childInsertError) throw childInsertError;
+        }
+
+        showMessage(
+            editingMemberId
+                ? "Member information updated successfully."
+                : "New family registered successfully."
+        );
+
+        resetForm();
+        showView("members");
+        await loadFamilies();
+
+    } catch (error) {
+        console.error("Save error:", error);
+        showMessage(error.message || "An error occurred while saving.", "error");
+
+    } finally {
+        saveButton.disabled = false;
+        saveButton.textContent = editingMemberId
+            ? "Update Member"
+            : "Save Member";
+    }
+});
+
+
+// ===============================
+// DELETE MEMBER
+// ===============================
+
+async function deleteMember(memberId) {
+    const confirmed = confirm(
+        "Are you sure you want to delete this member and their spouse and children?"
+    );
+
+    if (!confirmed) return;
+
+    try {
+        const { data: member, error: memberError } = await db
+            .from("members")
+            .select("family_id")
+            .eq("member_id", memberId)
+            .single();
+
+        if (memberError) throw memberError;
+
+        const familyId = member.family_id;
+
+        const { error: childError } = await db
+            .from("children")
+            .delete()
+            .eq("member_id", memberId);
+
+        if (childError) throw childError;
+
+        const { error: spouseError } = await db
+            .from("spouses")
+            .delete()
+            .eq("member_id", memberId);
+
+        if (spouseError) throw spouseError;
+
+        const { error: deleteError } = await db
+            .from("members")
+            .delete()
+            .eq("member_id", memberId);
+
+        if (deleteError) throw deleteError;
+
+        // Delete family record only if no other members belong to it
+        const { data: remainingMembers, error: remainingError } = await db
+            .from("members")
+            .select("member_id")
+            .eq("family_id", familyId);
+
+        if (remainingError) throw remainingError;
+
+        if (!remainingMembers || remainingMembers.length === 0) {
+            const { error: familyDeleteError } = await db
+                .from("families")
+                .delete()
+                .eq("family_id", familyId);
+
+            if (familyDeleteError) throw familyDeleteError;
+        }
+
+        alert("Member deleted successfully.");
+
+        familyDetailsView.style.display = "none";
+        familyListView.style.display = "block";
+
+        await loadFamilies();
+
+    } catch (error) {
+        console.error("Delete error:", error);
+        alert("Delete failed: " + error.message);
+    }
+}
+
+
+// ===============================
+// INITIALIZE
+// ===============================
+
+async function initializeMembersPage() {
+    const hasAccess = await checkUserAccess();
+
+    if (!hasAccess) return;
+
+    resetForm();
+    showView("registration");
+    await loadFamilies();
+}
+
+initializeMembersPage();
