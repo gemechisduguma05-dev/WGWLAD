@@ -14,6 +14,7 @@ body {
     background: #f3f6fb;
     color: #1e293b;
     font-family: Arial, sans-serif;
+    display: block;
     min-height: 100vh;
     padding: 15px;
 }
@@ -369,7 +370,9 @@ th, td {
 </div>
 
 <!-- CHRISTIAN LIFE -->
-<h3 class="member-section">3. Christian Life Information</h3>
+<h3 class="member-section">
+    3. Christian Life Information
+</h3>
 
 <div class="member-grid">
 
@@ -408,3 +411,149 @@ th, td {
     </div>
 
 </div>
+<!-- ADDITIONAL MEMBER INFORMATION -->
+
+<h3 class="member-section">
+    4. Family and Emergency Information
+</h3>
+
+<div class="member-grid">
+
+    <div class="member-field">
+        <label>Relationship</label>
+        <input id="relationship" placeholder="e.g. Head of Family">
+    </div>
+
+    <div class="member-field">
+        <label>Registration Date</label>
+        <input type="date" id="registration_date">
+    </div>
+
+    <div class="member-field">
+        <label>Emergency Contact Name</label>
+        <input id="emergency_contact_name">
+    </div>
+
+    <div class="member-field">
+        <label>Emergency Contact Phone</label>
+        <input id="emergency_contact_phone">
+    </div>
+
+</div>
+
+<div style="margin-top:20px;">
+    <label>
+        <input type="checkbox" id="is_family_head" checked>
+        Is Family Head
+    </label>
+</div>
+
+<!-- CHILDREN INFORMATION -->
+
+<h3 class="member-section">
+    5. Children Information
+</h3>
+
+<div id="childrenContainer"></div>
+
+<button type="button" class="action-button" id="addChild">
+    + ADD CHILD
+</button>
+
+<!-- SAVE BUTTONS -->
+
+<div style="margin-top:25px;">
+
+    <button type="submit"
+        class="action-button"
+        id="saveMember">
+        SAVE MEMBER
+    </button>
+
+    <button type="button"
+        class="action-button hidden"
+        id="cancelEdit">
+        CANCEL EDIT
+    </button>
+
+</div>
+
+<p id="memberMessage"></p>
+
+</form>
+</section>
+
+<!-- MEMBERS FILE VIEW -->
+
+<section id="membersFileView" class="hidden">
+
+    <div id="familyListView" class="list-container">
+
+        <h2>Members File</h2>
+
+        <p id="memberCount">
+            Total Families: 0
+        </p>
+
+        <input
+            type="search"
+            id="memberSearch"
+            class="search-box"
+            placeholder="Search family name, member or phone..."
+        >
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Family Name</th>
+                        <th>Address</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="membersTableBody">
+                    <tr>
+                        <td colspan="3">
+                            Loading families...
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- FAMILY DETAILS -->
+
+    <div id="familyDetailsView"
+        class="list-container hidden">
+
+        <button
+            type="button"
+            id="backToFamilies"
+            class="action-button back-button">
+
+            ← BACK TO FAMILIES
+
+        </button>
+
+        <div id="familyDetailsContent"></div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- JAVASCRIPT FILES -->
+
+<script src="config.js"></script>
+<script src="members.js"></script>
+
+</body>
+</html>
