@@ -1,4 +1,3 @@
-
 const db = window.db;
 
 const form = document.getElementById("memberForm");
@@ -7,538 +6,518 @@ const saveButton = document.getElementById("saveMember");
 const tableBody = document.getElementById("membersTableBody");
 const searchInput = document.getElementById("memberSearch");
 const memberCount = document.getElementById("memberCount");
-const cancelEdit = document.getElementById("cancelEdit");
+
+const registrationView = document.getElementById("registrationView");
+const membersFileView = document.getElementById("membersFileView");
+const registrationTab = document.getElementById("registrationTab");
+const membersFileTab = document.getElementById("membersFileTab");
+
+const familyListView = document.getElementById("familyListView");
+const familyDetailsView = document.getElementById("familyDetailsView");
+const familyDetailsContent = document.getElementById("familyDetailsContent");
+const backToFamilies = document.getElementById("backToFamilies");
 
 const spouseSection = document.getElementById("spouseSection");
 const childrenContainer = document.getElementById("childrenContainer");
+const addChildButton = document.getElementById("addChild");
+const cancelEditButton = document.getElementById("cancelEdit");
 
 let editingMemberId = null;
+let editingFamilyId = null;
 let allMembers = [];
 
-const fields = [
-    "first_name", "father_name", "grandfather_name",
-    "gender", "birth_date", "phone", "address",
-    "marital_status", "accepted_christ_date", "baptism_date",
-    "education_level", "occupation", "department",
-    "relationship", "registration_date",
-    "emergency_contact_name", "emergency_contact_phone"
-];
 
-const spouseFields = [
-    "wife_first_name", "wife_father_name",
-    "wife_grandfather_name", "wife_birth_date",
-    "wife_phone", "wife_address", "wife_education",
-    "wife_occupation", "wife_accepted_christ_date",
-    "wife_baptism_date"
-];
+// ===============================
+// HELPER FUNCTIONS
+// ===============================
 
-function value(id) {
-    return document.getElementById(id).value.trim() || null;
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
 }
 
-function showMessage(text, color = "green") {
+function getValue(id) {
+    return document.getElementById(id)?.value?.trim() || null;
+}
+
+function setValue(id, value) {
+    const element = document.getElementById(id);
+    if (element) element.value = value || "";
+}
+
+function showMessage(text, type = "success") {
+    if (!message) return;
+
     message.textContent = text;
-    message.style.color = color;
+    message.style.color = type === "error" ? "#dc2626" : "#15803d";
+}
+
+function fullName(first, father, grandfather) {
+    return [first, father, grandfather]
+        .filter(Boolean)
+        .join(" ")
+        .trim();
 }
 
 function showView(view) {
     const registration = view === "registration";
 
-    document.getElementById("registrationView")
-        .classList.toggle("hidden", !registration);
+    registrationView.style.display = registration ? "block" : "none";
+    membersFileView.style.display = registration ? "none" : "block";
 
-    document.getElementById("membersFileView")
-        .classList.toggle("hidden", registration);
-
-    document.getElementById("registrationTab")
-        .classList.toggle("active", registration);
-
-    document.getElementById("membersFileTab")
-        .classList.toggle("active", !registration);
-
-    if (!registration) loadMembers();
+    registrationTab.classList.toggle("active", registration);
+    membersFileTab.classList.toggle("active", !registration);
 }
 
-document.getElementById("registrationTab").addEventListener("click", () => {
-    showView("registration");
-});
+function createChildRow(child = {}) {
+    const row = document.createElement("div");
 
-document.getElementById("membersFileTab").addEventListener("click", () => {
-    showView("members");
-});
+    row.className = "child-row";
+    row.style.cssText = `
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+        gap:10px;
+        padding:12px;
+        margin-bottom:10px;
+        border:1px solid #ddd;
+        border-radius:8px;
+    `;
 
-document.getElementById("marital_status").addEventListener("change", () => {
-    const married = value("marital_status") === "Married";
-    spouseSection.classList.toggle("hidden", !married);
+    row.innerHTML = `
+        <input type="text"
+            data-field="full_name"
+            placeholder="Full Name"
+            value="${escapeHTML(child.full_name || "")}">
 
-    document.getElementById("wife_first_name").required = married;
-    document.getElementById("wife_father_name").required = married;
-});
+        <select data-field="gender">
+            <option value="">Gender</option>
+            <option value="Male" ${child.gender === "Male" ? "selected" : ""}>Male</option>
+            <option value="Female" ${child.gender === "Female" ? "selected" : ""}>Female</option>
+        </select>
 
-// Add child form
-function addChildForm(child = {}) {
-    const card = document.createElement("div");
-    card.className = "child-card";
+        <input type="date"
+            data-field="birth_date"
+            value="${escapeHTML(child.birth_date || "")}">
 
-    const heading = document.createElement("h4");
-    heading.textContent = "Child Information";
-    card.appendChild(heading);
+        <input type="text"
+            data-field="education_level"
+            placeholder="Education Level"
+            value="${escapeHTML(child.education_level || "")}">
 
-    const grid = document.createElement("div");
-    grid.className = "member-grid";
+        <button type="button" class="remove-child"
+            style="background:#dc2626;color:white;border:0;padding:8px;border-radius:6px;">
+            Remove
+        </button>
+    `;
 
-    const definitions = [
-        ["full_name", "Full Name", "text"],
-        ["gender", "Gender", "select"],
-        ["birth_date", "Birth Date", "date"],
-        ["education_level", "Education Level", "text"]
-    ];
-
-    definitions.forEach(([field, label, type]) => {
-        const wrapper = document.createElement("div");
-        wrapper.className = "member-field";
-
-        const labelElement = document.createElement("label");
-        labelElement.textContent = label;
-
-        let input;
-
-        if (type === "select") {
-            input = document.createElement("select");
-
-            [
-                ["", "Select Gender"],
-                ["Male", "Male"],
-                ["Female", "Female"]
-            ].forEach(([val, text]) => {
-                const option = document.createElement("option");
-                option.value = val;
-                option.textContent = text;
-                input.appendChild(option);
-            });
-        } else {
-            input = document.createElement("input");
-            input.type = type;
-        }
-
-        input.dataset.field = field;
-        input.value = child[field] || "";
-
-        if (field === "full_name") input.required = true;
-
-        wrapper.append(labelElement, input);
-        grid.appendChild(wrapper);
+    row.querySelector(".remove-child").addEventListener("click", () => {
+        row.remove();
     });
 
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.textContent = "REMOVE CHILD";
-    remove.className = "action-button remove-child";
-    remove.addEventListener("click", () => card.remove());
-
-    card.append(grid, remove);
-    childrenContainer.appendChild(card);
+    childrenContainer.appendChild(row);
 }
 
-document.getElementById("addChild").addEventListener("click", () => {
-    addChildForm();
-});
-
-function getChildrenData() {
-    return [...childrenContainer.querySelectorAll(".child-card")]
-        .map(card => {
+function getChildrenFromForm() {
+    return [...childrenContainer.querySelectorAll(".child-row")]
+        .map(row => {
             const child = {};
 
-            card.querySelectorAll("[data-field]").forEach(input => {
+            row.querySelectorAll("[data-field]").forEach(input => {
                 child[input.dataset.field] = input.value.trim() || null;
             });
 
             return child;
-        });
+        })
+        .filter(child => child.full_name);
 }
 
-function getMemberData() {
-    const member = {};
 
-    fields.forEach(id => {
-        member[id] = value(id);
-    });
+// ===============================
+// AUTHORIZATION
+// ===============================
 
-    member.number_of_children = getChildrenData().length;
-    member.is_family_head =
-        document.getElementById("is_family_head").checked;
+async function checkUserAccess() {
+    const { data: { user }, error: authError } = await db.auth.getUser();
 
-    member.membership_status = "Active";
+    if (authError || !user) {
+        window.location.href = "index.html";
+        return false;
+    }
 
-    return member;
+    const { data: profile, error } = await db
+        .from("user_profiles")
+        .select("role,is_active")
+        .eq("user_id", user.id)
+        .single();
+
+    if (error || !profile || !profile.is_active) {
+        alert("Access denied. Contact the administrator.");
+        window.location.href = "index.html";
+        return false;
+    }
+
+    const allowedRoles = [
+        "super_admin",
+        "church_admin",
+        "secretary"
+    ];
+
+    if (!allowedRoles.includes(profile.role)) {
+        alert("You do not have permission to manage members.");
+        window.location.href = "dashboard.html";
+        return false;
+    }
+
+    return true;
 }
 
-function getSpouseData(memberId) {
-    const spouse = { member_id: memberId };
 
-    spouse.full_name = [
-        value("wife_first_name"),
-        value("wife_father_name"),
-        value("wife_grandfather_name")
-    ].filter(Boolean).join(" ");
+// ===============================
+// TAB NAVIGATION
+// ===============================
 
-    spouse.birth_date = value("wife_birth_date");
-    spouse.phone = value("wife_phone");
-    spouse.address = value("wife_address");
-    spouse.education_level = value("wife_education");
-    spouse.occupation = value("wife_occupation");
-    spouse.accepted_christ_date = value("wife_accepted_christ_date");
-    spouse.baptism_date = value("wife_baptism_date");
+registrationTab.addEventListener("click", () => {
+    showView("registration");
+});
 
-    return spouse;
+membersFileTab.addEventListener("click", () => {
+    showView("members");
+    loadFamilies();
+});
+
+backToFamilies.addEventListener("click", () => {
+    familyDetailsView.style.display = "none";
+    familyListView.style.display = "block";
+});
+
+
+// ===============================
+// SPOUSE SECTION
+// ===============================
+
+function updateSpouseVisibility() {
+    const maritalStatus = getValue("marital_status");
+
+    if (spouseSection) {
+        spouseSection.style.display =
+            maritalStatus === "Married" ? "block" : "none";
+    }
 }
+
+document.getElementById("marital_status")
+    ?.addEventListener("change", updateSpouseVisibility);
+
+
+// ===============================
+// CHILDREN
+// ===============================
+
+addChildButton?.addEventListener("click", () => {
+    createChildRow();
+});
+
+
+// ===============================
+// FAMILY NAME
+// ===============================
+
+function getMainMemberName() {
+    return fullName(
+        getValue("first_name"),
+        getValue("father_name"),
+        getValue("grandfather_name")
+    );
+}
+
+
+// ===============================
+// FORM RESET
+// ===============================
 
 function resetForm() {
     form.reset();
-    childrenContainer.replaceChildren();
 
     editingMemberId = null;
-    saveButton.textContent = "SAVE MEMBER";
-    cancelEdit.classList.add("hidden");
+    editingFamilyId = null;
 
-    spouseSection.classList.add("hidden");
-    document.getElementById("wife_first_name").required = false;
-    document.getElementById("wife_father_name").required = false;
+    childrenContainer.innerHTML = "";
 
-    document.getElementById("registration_date").value =
-        new Date().toISOString().split("T")[0];
+    spouseSection.style.display = "none";
+
+    saveButton.textContent = "Save Member";
+
+    cancelEditButton.style.display = "none";
 
     showMessage("");
+
+    createChildRow();
 }
 
-// Load members
-async function loadMembers() {
-    tableBody.textContent = "Loading members...";
+cancelEditButton?.addEventListener("click", () => {
+    resetForm();
+});
 
-    const { data, error } = await db
+
+// ===============================
+// LOAD FAMILIES
+// ===============================
+
+async function loadFamilies() {
+    tableBody.innerHTML = `
+        <tr><td colspan="5">Loading families...</td></tr>
+    `;
+
+    const { data: members, error } = await db
         .from("members")
         .select("*")
         .order("registration_date", { ascending: false });
 
     if (error) {
-        tableBody.textContent = "Unable to load members.";
-        memberCount.textContent = error.message;
+        tableBody.innerHTML = `
+            <tr><td colspan="5">Error loading families.</td></tr>
+        `;
+        console.error(error);
         return;
     }
 
-    allMembers = data || [];
-    displayMembers(allMembers);
+    const { data: families, error: familyError } = await db
+        .from("families")
+        .select("*");
+
+    if (familyError) {
+        showMessage(familyError.message, "error");
+        return;
+    }
+
+    allMembers = members || [];
+
+    const familyMap = new Map();
+
+    (families || []).forEach(family => {
+        familyMap.set(family.family_id, family);
+    });
+
+    const groupedFamilies = new Map();
+
+    allMembers.forEach(member => {
+        const familyId = member.family_id;
+
+        if (!groupedFamilies.has(familyId)) {
+            groupedFamilies.set(familyId, {
+                familyId,
+                family: familyMap.get(familyId),
+                members: []
+            });
+        }
+
+        groupedFamilies.get(familyId).members.push(member);
+    });
+
+    renderFamilies([...groupedFamilies.values()]);
 }
 
-function displayMembers(members) {
-    tableBody.replaceChildren();
-    memberCount.textContent = "Total Registered Members: " + members.length;
 
-    if (!members.length) {
-        const row = document.createElement("tr");
-        const cell = document.createElement("td");
-        cell.colSpan = 5;
-        cell.textContent = "No members found.";
-        row.appendChild(cell);
-        tableBody.appendChild(row);
+// ===============================
+// DISPLAY FAMILY NAMES ONLY
+// ===============================
+
+function renderFamilies(families) {
+    tableBody.innerHTML = "";
+
+    const search = (searchInput.value || "").toLowerCase();
+
+    const filtered = families.filter(item => {
+        const familyName =
+            item.family?.family_name ||
+            item.members[0]?.first_name ||
+            "";
+
+        return familyName.toLowerCase().includes(search);
+    });
+
+    memberCount.textContent = filtered.length;
+
+    if (!filtered.length) {
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="5">No families found.</td>
+            </tr>
+        `;
         return;
     }
 
-    members.forEach(member => {
+    filtered.forEach(item => {
+        const familyName =
+            item.family?.family_name ||
+            fullName(
+                item.members[0]?.first_name,
+                item.members[0]?.father_name,
+                item.members[0]?.grandfather_name
+            );
+
         const row = document.createElement("tr");
 
-        const name = [
-            member.first_name,
-            member.father_name,
-            member.grandfather_name
-        ].filter(Boolean).join(" ");
+        row.innerHTML = `
+            <td>
+                <button type="button"
+                    class="family-name-button"
+                    style="border:0;background:none;color:#2563eb;
+                    cursor:pointer;font-weight:bold;">
+                    ${escapeHTML(familyName)}
+                </button>
+            </td>
+        `;
 
-        [name, member.gender || "-", member.phone || "-",
-         member.membership_status || "-"].forEach(item => {
-            const cell = document.createElement("td");
-            cell.textContent = item;
-            row.appendChild(cell);
+        row.querySelector("button").addEventListener("click", () => {
+            openFamilyDetails(item);
         });
 
-        const actions = document.createElement("td");
-
-        const edit = document.createElement("button");
-        edit.type = "button";
-        edit.textContent = "EDIT";
-        edit.className = "edit-button";
-        edit.addEventListener("click", () => editMember(member));
-
-        const remove = document.createElement("button");
-        remove.type = "button";
-        remove.textContent = "DELETE";
-        remove.className = "delete-button";
-        remove.addEventListener("click", () => deleteMember(member));
-
-        actions.append(edit, remove);
-        row.appendChild(actions);
         tableBody.appendChild(row);
     });
 }
 
-// Search
-searchInput.addEventListener("input", () => {
-    const query = searchInput.value.toLowerCase().trim();
+searchInput?.addEventListener("input", loadFamilies);
 
-    const filtered = allMembers.filter(member => {
-        const text = [
-            member.first_name, member.father_name,
-            member.grandfather_name, member.phone, member.address
-        ].join(" ").toLowerCase();
 
-        return text.includes(query);
-    });
+// ===============================
+// OPEN FAMILY DETAILS
+// ===============================
 
-    displayMembers(filtered);
-});
+async function openFamilyDetails(familyItem) {
+    familyListView.style.display = "none";
+    familyDetailsView.style.display = "block";
 
-// Edit member and load related information
-async function editMember(member) {
-    editingMemberId = member.member_id;
+    familyDetailsContent.innerHTML = "Loading family information...";
 
-    fields.forEach(id => {
-        document.getElementById(id).value = member[id] ?? "";
-    });
+    const memberIds = familyItem.members.map(member => member.member_id);
 
-    document.getElementById("is_family_head").checked =
-        Boolean(member.is_family_head);
-
-    childrenContainer.replaceChildren();
-
-    if (member.marital_status === "Married") {
-        spouseSection.classList.remove("hidden");
-
-        const { data: spouse, error: spouseError } = await db
-            .from("spouses")
-            .select("*")
-            .eq("member_id", member.member_id)
-            .maybeSingle();
-
-        if (spouseError) {
-            showMessage("Could not load wife information: " + spouseError.message, "red");
-            return;
-        }
-
-        if (spouse) {
-            const parts = (spouse.full_name || "").split(" ");
-
-            document.getElementById("wife_first_name").value = parts[0] || "";
-            document.getElementById("wife_father_name").value = parts[1] || "";
-            document.getElementById("wife_grandfather_name").value =
-                parts.slice(2).join(" ");
-
-            document.getElementById("wife_birth_date").value = spouse.birth_date || "";
-            document.getElementById("wife_phone").value = spouse.phone || "";
-            document.getElementById("wife_address").value = spouse.address || "";
-            document.getElementById("wife_education").value = spouse.education_level || "";
-            document.getElementById("wife_occupation").value = spouse.occupation || "";
-            document.getElementById("wife_accepted_christ_date").value =
-                spouse.accepted_christ_date || "";
-            document.getElementById("wife_baptism_date").value =
-                spouse.baptism_date || "";
-        }
-    } else {
-        spouseSection.classList.add("hidden");
-    }
+    const { data: spouses, error: spouseError } = await db
+        .from("spouses")
+        .select("*")
+        .in("member_id", memberIds);
 
     const { data: children, error: childrenError } = await db
         .from("children")
         .select("*")
-        .eq("member_id", member.member_id);
+        .in("member_id", memberIds);
 
-    if (childrenError) {
-        showMessage("Could not load children: " + childrenError.message, "red");
+    if (spouseError || childrenError) {
+        familyDetailsContent.innerHTML =
+            "Could not load all family information.";
+        console.error(spouseError || childrenError);
         return;
     }
 
-    (children || []).forEach(child => addChildForm(child));
+    let html = `
+        <h2>${escapeHTML(
+            familyItem.family?.family_name || "Family Details"
+        )}</h2>
+    `;
 
-    saveButton.textContent = "UPDATE MEMBER";
-    cancelEdit.classList.remove("hidden");
-
-    showView("registration");
-    showMessage("Editing member: " + member.first_name, "blue");
-    form.scrollIntoView({ behavior: "smooth" });
-}
-
-cancelEdit.addEventListener("click", resetForm);
-
-// Save and update
-form.addEventListener("submit", async event => {
-    event.preventDefault();
-
-    saveButton.disabled = true;
-    saveButton.textContent = "SAVING...";
-
-    try {
-        const { data: { user }, error: authError } =
-            await db.auth.getUser();
-
-        if (authError || !user) {
-            throw new Error("Please login first.");
-        }
-
-        const { data: profile, error: profileError } = await db
-            .from("user_profiles")
-            .select("role, is_active")
-            .eq("user_id", user.id)
-            .single();
-
-        if (profileError || !profile || !profile.is_active) {
-            throw new Error("Active user profile not found.");
-        }
-
-        if (!["super_admin", "church_admin", "secretary"].includes(profile.role)) {
-            throw new Error("You do not have permission.");
-        }
-
-        const member = getMemberData();
-        const children = getChildrenData();
-
-        if (member.marital_status === "Married") {
-            if (!value("wife_first_name") || !value("wife_father_name")) {
-                throw new Error("Please enter the wife's first name and father name.");
-            }
-        }
-
-        let memberId = editingMemberId;
-
-        if (editingMemberId) {
-            const { error } = await db
-                .from("members")
-                .update(member)
-                .eq("member_id", editingMemberId);
-
-            if (error) throw error;
-        } else {
-            const { data, error } = await db
-                .from("members")
-                .insert(member)
-                .select("member_id")
-                .single();
-
-            if (error) throw error;
-            memberId = data.member_id;
-        }
-
-        // Save wife information
-        if (member.marital_status === "Married") {
-            const spouse = getSpouseData(memberId);
-
-            const { error } = await db
-                .from("spouses")
-                .upsert(spouse, { onConflict: "member_id" });
-
-            if (error) {
-                throw new Error("Member saved, but wife information failed: " + error.message);
-            }
-        } else {
-            const { error } = await db
-                .from("spouses")
-                .delete()
-                .eq("member_id", memberId);
-
-            if (error) throw error;
-        }
-
-        // Replace existing children with updated list
-        const { error: deleteChildrenError } = await db
-            .from("children")
-            .delete()
-            .eq("member_id", memberId);
-
-        if (deleteChildrenError) throw deleteChildrenError;
-
-        if (children.length) {
-            const rows = children.map(child => ({
-                ...child,
-                member_id: memberId
-            }));
-
-            const { error } = await db
-                .from("children")
-                .insert(rows);
-
-            if (error) {
-                throw new Error("Member saved, but children information failed: " + error.message);
-            }
-        }
-
-        showMessage(
-            editingMemberId
-                ? "Member and family information updated successfully!"
-                : "Member and family information registered successfully!"
+    familyItem.members.forEach(member => {
+        const memberSpouse = (spouses || []).find(
+            spouse => spouse.member_id === member.member_id
         );
 
-        resetForm();
-        await loadMembers();
+        const memberChildren = (children || []).filter(
+            child => child.member_id === member.member_id
+        );
 
-    } catch (error) {
-        showMessage(error.message || "An unexpected error occurred.", "red");
-    } finally {
-        saveButton.disabled = false;
-        saveButton.textContent = editingMemberId ? "UPDATE MEMBER" : "SAVE MEMBER";
-    }
-});
+        html += `
+            <div style="border:1px solid #ddd;border-radius:10px;
+                padding:15px;margin:15px 0;">
 
-// Delete member
-async function deleteMember(member) {
-    if (!confirm("Are you sure you want to delete this member and related family records?")) {
-        return;
-    }
+                <h3>Main Member</h3>
 
-    try {
-        const { data: { user } } = await db.auth.getUser();
-        if (!user) throw new Error("Please login first.");
+                <p><b>Name:</b>
+                    ${escapeHTML(fullName(
+                        member.first_name,
+                        member.father_name,
+                        member.grandfather_name
+                    ))}
+                </p>
 
-        const { data: profile, error: profileError } = await db
-            .from("user_profiles")
-            .select("role, is_active")
-            .eq("user_id", user.id)
-            .single();
+                <p><b>Gender:</b> ${escapeHTML(member.gender)}</p>
+                <p><b>Birth Date:</b> ${escapeHTML(member.birth_date)}</p>
+                <p><b>Phone:</b> ${escapeHTML(member.phone)}</p>
+                <p><b>Address:</b> ${escapeHTML(member.address)}</p>
+                <p><b>Marital Status:</b> ${escapeHTML(member.marital_status)}</p>
+                <p><b>Accepted Christ:</b> ${escapeHTML(member.accepted_christ_date)}</p>
+                <p><b>Baptism Date:</b> ${escapeHTML(member.baptism_date)}</p>
+                <p><b>Education:</b> ${escapeHTML(member.education_level)}</p>
+                <p><b>Occupation:</b> ${escapeHTML(member.occupation)}</p>
+                <p><b>Department:</b> ${escapeHTML(member.department)}</p>
 
-        if (profileError || !profile || !profile.is_active ||
-            !["super_admin", "church_admin"].includes(profile.role)) {
-            throw new Error("You do not have permission to delete.");
+                <hr>
+        `;
+
+        if (memberSpouse) {
+            html += `
+                <h3>Spouse Information</h3>
+                <p><b>Name:</b> ${escapeHTML(memberSpouse.full_name)}</p>
+                <p><b>Birth Date:</b> ${escapeHTML(memberSpouse.birth_date)}</p>
+                <p><b>Phone:</b> ${escapeHTML(memberSpouse.phone)}</p>
+                <p><b>Address:</b> ${escapeHTML(memberSpouse.address)}</p>
+                <p><b>Education:</b> ${escapeHTML(memberSpouse.education_level)}</p>
+                <p><b>Occupation:</b> ${escapeHTML(memberSpouse.occupation)}</p>
+                <p><b>Accepted Christ:</b> ${escapeHTML(memberSpouse.accepted_christ_date)}</p>
+                <p><b>Baptism:</b> ${escapeHTML(memberSpouse.baptism_date)}</p>
+                <hr>
+            `;
         }
 
-        const { error } = await db
-            .from("members")
-            .delete()
-            .eq("member_id", member.member_id);
+        html += `<h3>Children (${memberChildren.length})</h3>`;
 
-        if (error) throw error;
+        if (memberChildren.length) {
+            memberChildren.forEach(child => {
+                html += `
+                    <p>
+                        <b>Name:</b> ${escapeHTML(child.full_name)}
+                        | <b>Gender:</b> ${escapeHTML(child.gender)}
+                        | <b>Birth:</b> ${escapeHTML(child.birth_date)}
+                        | <b>Education:</b> ${escapeHTML(child.education_level)}
+                    </p>
+                `;
+            });
+        } else {
+            html += "<p>No children registered.</p>";
+        }
 
-        showMessage("Member deleted successfully!");
-        await loadMembers();
+        html += `
+                <hr>
+                <button type="button" class="edit-member"
+                    data-id="${escapeHTML(member.member_id)}">
+                    Edit
+                </button>
 
-    } catch (error) {
-        showMessage(error.message, "red");
-    }
+                <button type="button" class="delete-member"
+                    data-id="${escapeHTML(member.member_id)}"
+                    style="background:#dc2626;color:white;">
+                    Delete
+                </button>
+
+            </div>
+        `;
+    });
+
+    familyDetailsContent.innerHTML = html;
+
+    familyDetailsContent.querySelectorAll(".edit-member")
+        .forEach(button => {
+            button.addEventListener("click", () => {
+                editMember(button.dataset.id);
+            });
+        });
+
+    familyDetailsContent.querySelectorAll(".delete-member")
+        .forEach(button => {
+            button.addEventListener("click", () => {
+                deleteMember(button.dataset.id);
+            });
+        });
 }
-
-// Start
-async function initializeMembers() {
-    if (!db) {
-        showMessage("Database connection failed.", "red");
-        return;
-    }
-
-    const { data: { user }, error } = await db.auth.getUser();
-
-    if (error || !user) {
-        window.location.replace("index.html");
-        return;
-    }
-
-    document.getElementById("registration_date").value =
-        new Date().toISOString().split("T")[0];
-
-    await loadMembers();
-}
-
-initializeMembers();
