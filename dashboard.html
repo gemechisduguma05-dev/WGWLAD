@@ -12,45 +12,139 @@
     box-sizing: border-box;
 }
 
-body {
-    margin: 0;
-    background: #f3f6fb;
-    font-family: Arial, sans-serif;
-    color: #1e293b;
+:root {
+    --navy: #102b50;
+    --blue: #176b87;
+    --sky: #38bdf8;
+    --light: #f1f7fc;
+    --white: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2eaf2;
 }
 
-.dashboard {
-    width: min(1150px, 94%);
-    margin: 25px auto;
+body {
+    margin: 0;
+    background: var(--light);
+    font-family: Arial, sans-serif;
+    color: var(--text);
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 255px;
+    background: var(--navy);
+    color: white;
+    padding: 25px 17px;
+    flex-shrink: 0;
+}
+
+.brand {
+    padding: 5px 10px 27px;
+    border-bottom: 1px solid #ffffff25;
+}
+
+.brand h2 {
+    margin: 0;
+    font-size: 25px;
+    letter-spacing: 2px;
+}
+
+.brand p {
+    font-size: 12px;
+    color: #cbd5e1;
+    line-height: 1.5;
+}
+
+.nav-title {
+    color: #94a3b8;
+    font-size: 11px;
+    margin: 28px 10px 12px;
+    letter-spacing: 1.5px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #dbeafe;
+    text-decoration: none;
+    padding: 13px 12px;
+    border-radius: 9px;
+    margin-bottom: 7px;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #176b87;
+    color: white;
+}
+
+.nav-icon {
+    font-size: 19px;
+    width: 25px;
+    text-align: center;
+}
+
+/* MAIN CONTENT */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 25px 30px;
 }
 
 .topbar {
-    background: linear-gradient(120deg, #102b50, #176b87);
-    color: white;
-    padding: 25px;
-    border-radius: 16px;
+    background: white;
+    padding: 17px 23px;
+    border-radius: 13px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 15px;
-    box-shadow: 0 8px 25px #102b5020;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 15px #102b5008;
 }
 
-.topbar h2 {
-    margin: 0 0 6px;
-    font-size: 27px;
+.topbar h3 {
+    margin: 0;
+    color: var(--navy);
 }
 
 .topbar p {
-    margin: 0;
-    opacity: .85;
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.top-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile {
+    background: #e0f2fe;
+    color: var(--navy);
+    padding: 10px 14px;
+    border-radius: 9px;
+    font-weight: bold;
+    font-size: 13px;
 }
 
 #logoutButton {
     background: #ef4444;
     color: white;
     border: none;
-    padding: 12px 20px;
+    padding: 11px 17px;
     border-radius: 8px;
     cursor: pointer;
     font-weight: bold;
@@ -60,111 +154,221 @@ body {
     background: #dc2626;
 }
 
+/* WELCOME */
+
 .welcome {
-    margin: 28px 0 20px;
+    margin: 27px 0;
+    padding: 27px;
+    border-radius: 15px;
+    background: linear-gradient(120deg, #102b50, #176b87);
+    color: white;
+    box-shadow: 0 8px 25px #102b501c;
 }
 
 .welcome h2 {
-    margin-bottom: 7px;
-    color: #102b50;
+    margin: 0 0 10px;
+    font-size: 25px;
 }
 
 .welcome p {
-    color: #64748b;
+    margin: 0;
+    color: #dbeafe;
+    line-height: 1.6;
+}
+
+.welcome small {
+    display: inline-block;
+    margin-top: 15px;
+    color: #bae6fd;
+}
+
+/* STATISTICS */
+
+.section-title {
+    font-size: 19px;
+    color: var(--navy);
+    margin: 28px 0 17px;
 }
 
 .stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin: 25px 0 35px;
+    gap: 17px;
 }
 
 .stat-card {
     background: white;
-    padding: 23px;
-    border-radius: 14px;
-    border: 1px solid #e2e8f0;
-    box-shadow: 0 5px 18px #0f172a08;
+    padding: 22px;
+    border-radius: 13px;
+    border: 1px solid var(--border);
+    box-shadow: 0 4px 15px #102b5008;
+    transition: .2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.stat-icon {
+    font-size: 27px;
+    background: #e0f2fe;
+    padding: 10px;
+    border-radius: 10px;
 }
 
 .stat-card h3 {
-    color: #64748b;
-    font-size: 15px;
-    margin: 0 0 15px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 500;
+    margin: 0;
 }
 
 .stat-number {
     font-size: 34px;
     font-weight: bold;
-    color: #102b50;
-    margin: 0;
+    color: var(--navy);
+    margin: 17px 0 0;
 }
 
-.section-title {
-    color: #102b50;
-    margin-bottom: 18px;
-}
+/* MANAGEMENT */
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 18px;
-    margin-bottom: 35px;
+    margin-bottom: 30px;
 }
 
 .card {
     background: white;
     padding: 23px;
-    border-radius: 14px;
-    border: 1px solid #e2e8f0;
+    border-radius: 13px;
+    border: 1px solid var(--border);
     transition: .2s;
 }
 
 .card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 10px 25px #0f172a12;
+    box-shadow: 0 9px 25px #102b5012;
+}
+
+.card-icon {
+    font-size: 28px;
+    margin-bottom: 13px;
 }
 
 .card h3 {
-    color: #176b87;
-    margin-top: 0;
+    color: var(--navy);
+    margin: 0 0 10px;
 }
 
 .card p {
-    color: #64748b;
+    color: var(--muted);
     line-height: 1.6;
+    font-size: 14px;
 }
 
 .card a {
     display: inline-block;
-    margin-top: 12px;
-    color: #176b87;
+    margin-top: 10px;
+    color: var(--blue);
     font-weight: bold;
     text-decoration: none;
+    font-size: 14px;
 }
 
 .card a:hover {
     text-decoration: underline;
 }
 
-#dashboardMessage {
-    margin-top: 20px;
-    color: #64748b;
-    font-size: 14px;
+/* FOOTER */
+
+.footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
 }
 
-@media(max-width: 700px) {
-    .stats, .cards {
+#dashboardMessage {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .sidebar {
+        width: 210px;
+    }
+
+    .main {
+        padding: 18px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+    .layout {
+        display: block;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .brand {
+        padding-bottom: 12px;
+    }
+
+    .sidebar nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 7px;
+        padding-top: 10px;
+    }
+
+    .sidebar nav a {
+        white-space: nowrap;
+        margin: 0;
+        padding: 10px;
+    }
+
+    .nav-title {
+        display: none;
+    }
+
+    .main {
+        padding: 13px;
+    }
+
+    .stats,
+    .cards {
         grid-template-columns: 1fr;
     }
 
     .topbar {
-        padding: 20px;
+        padding: 14px;
+        flex-wrap: wrap;
     }
 
-    .topbar h2 {
-        font-size: 22px;
+    .welcome {
+        padding: 21px;
+    }
+
+    .welcome h2 {
+        font-size: 21px;
     }
 }
 </style>
@@ -172,80 +376,200 @@ body {
 
 <body>
 
-<main class="dashboard">
+<div class="layout">
 
-    <header class="topbar">
-        <div>
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
             <h2>WGWLAD</h2>
-            <p>Church Management System</p>
+            <p>Walda Guutuu Wangeelaa<br>
+            Laaftoo Annee Diimaa</p>
         </div>
 
-        <button id="logoutButton">LOGOUT</button>
-    </header>
+        <p class="nav-title">MAIN MENU</p>
 
-    <section class="welcome">
-        <h2>Welcome, <span id="userName">User</span></h2>
-        <p id="userRole">Loading user information...</p>
-    </section>
+        <nav>
+            <a href="dashboard.html" class="active">
+                <span class="nav-icon">🏠</span> Dashboard
+            </a>
 
-    <h2 class="section-title">Dashboard Overview</h2>
+            <a href="members.html">
+                <span class="nav-icon">👥</span> Members
+            </a>
 
-    <section class="stats">
+            <a href="families.html">
+                <span class="nav-icon">👨‍👩‍👧‍👦</span> Families
+            </a>
 
-        <div class="stat-card">
-            <h3>Total Members</h3>
-            <p class="stat-number" id="totalMembers">...</p>
-        </div>
+            <a href="users.html">
+                <span class="nav-icon">👤</span> Users
+            </a>
 
-        <div class="stat-card">
-            <h3>Total Families</h3>
-            <p class="stat-number" id="totalFamilies">...</p>
-        </div>
+            <a href="finance.html">
+                <span class="nav-icon">💰</span> Finance
+            </a>
+        </nav>
 
-        <div class="stat-card">
-            <h3>System Users</h3>
-            <p class="stat-number" id="totalUsers">...</p>
-        </div>
+        <p class="nav-title">SYSTEM</p>
 
-    </section>
+        <nav>
+            <a href="settings.html">
+                <span class="nav-icon">⚙️</span> Settings
+            </a>
+        </nav>
 
-    <h2 class="section-title">Management Sections</h2>
+    </aside>
 
-    <section class="cards">
+    <!-- MAIN -->
+    <main class="main">
 
-        <div class="card">
-            <h3>Members</h3>
-            <p>Register and manage church members.</p>
-            <a href="members.html">Open Members →</a>
-        </div>
+        <!-- TOPBAR -->
+        <header class="topbar">
 
-        <div class="card">
-            <h3>Families</h3>
-            <p>Manage church family records.</p>
-            <a href="families.html">Open Families →</a>
-        </div>
+            <div>
+                <h3>Church Management System</h3>
+                <p>WGWLAD Administration Dashboard</p>
+            </div>
 
-        <div class="card">
-            <h3>Users</h3>
-            <p>Manage system users and permissions.</p>
-            <a href="users.html">Manage Users →</a>
-        </div>
+            <div class="top-actions">
+                <div class="profile">
+                    👤 <span id="userName">User</span>
+                </div>
 
-        <div class="card">
-            <h3>Financial Management</h3>
-            <p>Manage church income, expenses, financial records and reports.</p>
-            <a href="finance.html">Open Finance →</a>
-        </div>
+                <button id="logoutButton">LOGOUT</button>
+            </div>
 
-    </section>
+        </header>
 
-    <p id="dashboardMessage"></p>
+        <!-- WELCOME -->
+        <section class="welcome">
 
-</main>
+            <h2>Welcome, <span id="welcomeName">User</span>!</h2>
+
+            <p>
+                Welcome to WGWLAD Church Management System.
+                Manage church members, families, users and financial
+                activities from one place.
+            </p>
+
+            <small id="userRole">
+                Loading user information...
+            </small>
+
+        </section>
+
+        <!-- STATISTICS -->
+        <h2 class="section-title">📊 Dashboard Overview</h2>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Total Members</h3>
+                    <span class="stat-icon">👥</span>
+                </div>
+                <p class="stat-number" id="totalMembers">...</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>Total Families</h3>
+                    <span class="stat-icon">🏠</span>
+                </div>
+                <p class="stat-number" id="totalFamilies">...</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-top">
+                    <h3>System Users</h3>
+                    <span class="stat-icon">👤</span>
+                </div>
+                <p class="stat-number" id="totalUsers">...</p>
+            </div>
+
+        </section>
+
+        <!-- MANAGEMENT -->
+        <h2 class="section-title">⚙️ Management Sections</h2>
+
+        <section class="cards">
+
+            <div class="card">
+                <div class="card-icon">👥</div>
+                <h3>Members Management</h3>
+                <p>
+                    Register new church members, update information
+                    and manage member records.
+                </p>
+                <a href="members.html">Open Members →</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">👨‍👩‍👧‍👦</div>
+                <h3>Families Management</h3>
+                <p>
+                    Manage family information, family heads,
+                    spouses and children.
+                </p>
+                <a href="families.html">Open Families →</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">👤</div>
+                <h3>User Management</h3>
+                <p>
+                    Manage system accounts, user roles
+                    and access permissions.
+                </p>
+                <a href="users.html">Manage Users →</a>
+            </div>
+
+            <div class="card">
+                <div class="card-icon">💰</div>
+                <h3>Financial Management</h3>
+                <p>
+                    Manage church income, expenses,
+                    financial records and reports.
+                </p>
+                <a href="finance.html">Open Finance →</a>
+            </div>
+
+        </section>
+
+        <p id="dashboardMessage"></p>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            WGWLAD Church Management System
+            <br><br>
+            © 2026 All Rights Reserved
+        </footer>
+
+    </main>
+
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="dashboard.js"></script>
 
+<script>
+/* Keep the existing user information visible in both locations */
+const welcomeName = document.getElementById("welcomeName");
+const userName = document.getElementById("userName");
+
+const nameObserver = new MutationObserver(() => {
+    welcomeName.textContent = userName.textContent;
+});
+
+nameObserver.observe(userName, {
+    childList: true,
+    characterData: true,
+    subtree: true
+});
+</script>
+
 </body>
 </html>
+
