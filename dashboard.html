@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WGWLAD | Dashboard</title>
-<link rel="stylesheet" href="style.css">
 
 <style>
 * {
@@ -15,7 +14,6 @@
 :root {
     --navy: #102b50;
     --blue: #176b87;
-    --sky: #38bdf8;
     --light: #f1f7fc;
     --white: #ffffff;
     --text: #1e293b;
@@ -79,22 +77,20 @@ body {
     border-radius: 9px;
     margin-bottom: 7px;
     font-size: 14px;
-    transition: .2s;
 }
 
 .sidebar a:hover,
 .sidebar a.active {
-    background: #176b87;
+    background: var(--blue);
     color: white;
 }
 
 .nav-icon {
     font-size: 19px;
     width: 25px;
-    text-align: center;
 }
 
-/* MAIN CONTENT */
+/* MAIN */
 
 .main {
     flex: 1;
@@ -111,7 +107,6 @@ body {
     justify-content: space-between;
     gap: 15px;
     border: 1px solid var(--border);
-    box-shadow: 0 4px 15px #102b5008;
 }
 
 .topbar h3 {
@@ -128,7 +123,7 @@ body {
 .top-actions {
     display: flex;
     align-items: center;
-    gap: 15px;
+    gap: 12px;
 }
 
 .profile {
@@ -150,10 +145,6 @@ body {
     font-weight: bold;
 }
 
-#logoutButton:hover {
-    background: #dc2626;
-}
-
 /* WELCOME */
 
 .welcome {
@@ -171,24 +162,23 @@ body {
 }
 
 .welcome p {
-    margin: 0;
     color: #dbeafe;
     line-height: 1.6;
 }
 
 .welcome small {
-    display: inline-block;
-    margin-top: 15px;
     color: #bae6fd;
 }
 
-/* STATISTICS */
+/* SECTION TITLE */
 
 .section-title {
     font-size: 19px;
     color: var(--navy);
     margin: 28px 0 17px;
 }
+
+/* STATISTICS */
 
 .stats {
     display: grid;
@@ -201,7 +191,6 @@ body {
     padding: 22px;
     border-radius: 13px;
     border: 1px solid var(--border);
-    box-shadow: 0 4px 15px #102b5008;
     transition: .2s;
 }
 
@@ -283,11 +272,67 @@ body {
     font-size: 14px;
 }
 
-.card a:hover {
-    text-decoration: underline;
+/* RECENT ACTIVITIES */
+
+.activities-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 22px;
+    margin-bottom: 30px;
 }
 
-/* FOOTER */
+.activity-item {
+    display: flex;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.activity-item:last-child {
+    border-bottom: none;
+}
+
+.activity-icon {
+    width: 42px;
+    height: 42px;
+    background: #e0f2fe;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 20px;
+}
+
+.activity-details {
+    flex: 1;
+}
+
+.activity-details h4 {
+    margin: 0 0 6px;
+    color: var(--navy);
+    font-size: 14px;
+}
+
+.activity-details p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.activity-time {
+    color: #94a3b8;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.empty-activities {
+    color: var(--muted);
+    text-align: center;
+    padding: 25px;
+}
 
 .footer {
     border-top: 1px solid var(--border);
@@ -378,198 +423,171 @@ body {
 
 <div class="layout">
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
+<aside class="sidebar">
 
-        <div class="brand">
-            <h2>WGWLAD</h2>
-            <p>Walda Guutuu Wangeelaa<br>
-            Laaftoo Annee Diimaa</p>
+    <div class="brand">
+        <h2>WGWLAD</h2>
+        <p>Walda Guutuu Wangeelaa<br>
+        Laaftoo Annee Diimaa</p>
+    </div>
+
+    <p class="nav-title">MAIN MENU</p>
+
+    <nav>
+        <a href="dashboard.html" class="active">
+            <span class="nav-icon">🏠</span> Dashboard
+        </a>
+
+        <a href="members.html">
+            <span class="nav-icon">👥</span> Members
+        </a>
+
+        <a href="families.html">
+            <span class="nav-icon">👨‍👩‍👧‍👦</span> Families
+        </a>
+
+        <a href="users.html">
+            <span class="nav-icon">👤</span> Users
+        </a>
+
+        <a href="finance.html">
+            <span class="nav-icon">💰</span> Finance
+        </a>
+    </nav>
+
+    <p class="nav-title">SYSTEM</p>
+
+    <nav>
+        <a href="settings.html">
+            <span class="nav-icon">⚙️</span> Settings
+        </a>
+    </nav>
+
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+
+    <div>
+        <h3>Church Management System</h3>
+        <p>WGWLAD Administration Dashboard</p>
+    </div>
+
+    <div class="top-actions">
+        <div class="profile">
+            👤 <span id="userName">User</span>
         </div>
 
-        <p class="nav-title">MAIN MENU</p>
+        <button id="logoutButton">LOGOUT</button>
+    </div>
 
-        <nav>
-            <a href="dashboard.html" class="active">
-                <span class="nav-icon">🏠</span> Dashboard
-            </a>
+</header>
 
-            <a href="members.html">
-                <span class="nav-icon">👥</span> Members
-            </a>
+<section class="welcome">
 
-            <a href="families.html">
-                <span class="nav-icon">👨‍👩‍👧‍👦</span> Families
-            </a>
+    <h2>Welcome, <span id="welcomeName">User</span>!</h2>
 
-            <a href="users.html">
-                <span class="nav-icon">👤</span> Users
-            </a>
+    <p>
+        Welcome to WGWLAD Church Management System.
+        Manage church members, families, users and financial
+        activities from one place.
+    </p>
 
-            <a href="finance.html">
-                <span class="nav-icon">💰</span> Finance
-            </a>
-        </nav>
+    <small id="userRole">Loading user information...</small>
 
-        <p class="nav-title">SYSTEM</p>
+</section>
 
-        <nav>
-            <a href="settings.html">
-                <span class="nav-icon">⚙️</span> Settings
-            </a>
-        </nav>
+<h2 class="section-title">📊 Dashboard Overview</h2>
 
-    </aside>
+<section class="stats">
 
-    <!-- MAIN -->
-    <main class="main">
+    <div class="stat-card">
+        <div class="stat-top">
+            <h3>Total Members</h3>
+            <span class="stat-icon">👥</span>
+        </div>
+        <p class="stat-number" id="totalMembers">...</p>
+    </div>
 
-        <!-- TOPBAR -->
-        <header class="topbar">
+    <div class="stat-card">
+        <div class="stat-top">
+            <h3>Total Families</h3>
+            <span class="stat-icon">🏠</span>
+        </div>
+        <p class="stat-number" id="totalFamilies">...</p>
+    </div>
 
-            <div>
-                <h3>Church Management System</h3>
-                <p>WGWLAD Administration Dashboard</p>
-            </div>
+    <div class="stat-card">
+        <div class="stat-top">
+            <h3>System Users</h3>
+            <span class="stat-icon">👤</span>
+        </div>
+        <p class="stat-number" id="totalUsers">...</p>
+    </div>
 
-            <div class="top-actions">
-                <div class="profile">
-                    👤 <span id="userName">User</span>
-                </div>
+</section>
 
-                <button id="logoutButton">LOGOUT</button>
-            </div>
+<h2 class="section-title">⚙️ Management Sections</h2>
 
-        </header>
+<section class="cards">
 
-        <!-- WELCOME -->
-        <section class="welcome">
+    <div class="card">
+        <div class="card-icon">👥</div>
+        <h3>Members Management</h3>
+        <p>Register and manage church members and records.</p>
+        <a href="members.html">Open Members →</a>
+    </div>
 
-            <h2>Welcome, <span id="welcomeName">User</span>!</h2>
+    <div class="card">
+        <div class="card-icon">👨‍👩‍👧‍👦</div>
+        <h3>Families Management</h3>
+        <p>Manage families, family heads, spouses and children.</p>
+        <a href="families.html">Open Families →</a>
+    </div>
 
-            <p>
-                Welcome to WGWLAD Church Management System.
-                Manage church members, families, users and financial
-                activities from one place.
-            </p>
+    <div class="card">
+        <div class="card-icon">👤</div>
+        <h3>User Management</h3>
+        <p>Manage system accounts, roles and permissions.</p>
+        <a href="users.html">Manage Users →</a>
+    </div>
 
-            <small id="userRole">
-                Loading user information...
-            </small>
+    <div class="card">
+        <div class="card-icon">💰</div>
+        <h3>Financial Management</h3>
+        <p>Manage income, expenses and financial reports.</p>
+        <a href="finance.html">Open Finance →</a>
+    </div>
 
-        </section>
+</section>
 
-        <!-- STATISTICS -->
-        <h2 class="section-title">📊 Dashboard Overview</h2>
+<!-- RECENT ACTIVITIES -->
 
-        <section class="stats">
+<h2 class="section-title">🕒 Recent Activities</h2>
 
-            <div class="stat-card">
-                <div class="stat-top">
-                    <h3>Total Members</h3>
-                    <span class="stat-icon">👥</span>
-                </div>
-                <p class="stat-number" id="totalMembers">...</p>
-            </div>
+<section class="activities-card">
 
-            <div class="stat-card">
-                <div class="stat-top">
-                    <h3>Total Families</h3>
-                    <span class="stat-icon">🏠</span>
-                </div>
-                <p class="stat-number" id="totalFamilies">...</p>
-            </div>
+    <div id="recentActivities">
+        <p class="empty-activities">Loading recent activities...</p>
+    </div>
 
-            <div class="stat-card">
-                <div class="stat-top">
-                    <h3>System Users</h3>
-                    <span class="stat-icon">👤</span>
-                </div>
-                <p class="stat-number" id="totalUsers">...</p>
-            </div>
+</section>
 
-        </section>
+<p id="dashboardMessage"></p>
 
-        <!-- MANAGEMENT -->
-        <h2 class="section-title">⚙️ Management Sections</h2>
+<footer class="footer">
+    WGWLAD Church Management System
+    <br><br>
+    © 2026 All Rights Reserved
+</footer>
 
-        <section class="cards">
-
-            <div class="card">
-                <div class="card-icon">👥</div>
-                <h3>Members Management</h3>
-                <p>
-                    Register new church members, update information
-                    and manage member records.
-                </p>
-                <a href="members.html">Open Members →</a>
-            </div>
-
-            <div class="card">
-                <div class="card-icon">👨‍👩‍👧‍👦</div>
-                <h3>Families Management</h3>
-                <p>
-                    Manage family information, family heads,
-                    spouses and children.
-                </p>
-                <a href="families.html">Open Families →</a>
-            </div>
-
-            <div class="card">
-                <div class="card-icon">👤</div>
-                <h3>User Management</h3>
-                <p>
-                    Manage system accounts, user roles
-                    and access permissions.
-                </p>
-                <a href="users.html">Manage Users →</a>
-            </div>
-
-            <div class="card">
-                <div class="card-icon">💰</div>
-                <h3>Financial Management</h3>
-                <p>
-                    Manage church income, expenses,
-                    financial records and reports.
-                </p>
-                <a href="finance.html">Open Finance →</a>
-            </div>
-
-        </section>
-
-        <p id="dashboardMessage"></p>
-
-        <!-- FOOTER -->
-        <footer class="footer">
-            WGWLAD Church Management System
-            <br><br>
-            © 2026 All Rights Reserved
-        </footer>
-
-    </main>
-
+</main>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 <script src="dashboard.js"></script>
 
-<script>
-/* Keep the existing user information visible in both locations */
-const welcomeName = document.getElementById("welcomeName");
-const userName = document.getElementById("userName");
-
-const nameObserver = new MutationObserver(() => {
-    welcomeName.textContent = userName.textContent;
-});
-
-nameObserver.observe(userName, {
-    childList: true,
-    characterData: true,
-    subtree: true
-});
-</script>
-
 </body>
 </html>
-
