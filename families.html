@@ -2,448 +2,598 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WGWLAD | Families</title>
-<link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<style>
-* { box-sizing: border-box; }
+    <title>WGWLAD | Family Management</title>
 
-body {
-    margin: 0;
-    padding: 15px;
-    background: #f3f6fb;
-    color: #1e293b;
-    font-family: Arial, sans-serif;
-}
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
 
-.container {
-    max-width: 1100px;
-    margin: 25px auto;
-}
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
 
-.header {
-    background: linear-gradient(120deg,#102b50,#176b87);
-    color: white;
-    padding: 25px;
-    border-radius: 12px;
-}
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+            background: #0f2747;
+            color: white;
+            padding: 25px 15px;
+            overflow-y: auto;
+        }
 
-.header a {
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-}
+        .logo {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid #334b68;
+        }
 
-.panel {
-    background: white;
-    padding: 22px;
-    margin-top: 20px;
-    border-radius: 12px;
-    border: 1px solid #e2e8f0;
-}
+        .logo h2 {
+            color: #7dd3fc;
+            font-size: 23px;
+            margin-bottom: 8px;
+        }
 
-.grid {
-    display: grid;
-    grid-template-columns: repeat(2,1fr);
-    gap: 15px;
-}
+        .logo p {
+            font-size: 12px;
+            line-height: 1.5;
+            color: #cbd5e1;
+        }
 
-.field {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-}
+        .nav-links {
+            margin-top: 25px;
+        }
 
-.field input {
-    padding: 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-    font-size: 15px;
-}
+        .nav-links a {
+            display: block;
+            text-decoration: none;
+            color: #e2e8f0;
+            padding: 13px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            transition: 0.3s;
+        }
 
-button {
-    padding: 11px 18px;
-    background: #176b87;
-    color: white;
-    border: 0;
-    border-radius: 7px;
-    cursor: pointer;
-    font-weight: bold;
-}
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #2563eb;
+            color: white;
+        }
 
-button:hover { background: #102b50; }
+        .main {
+            margin-left: 250px;
+            padding: 25px;
+        }
 
-.delete-btn { background: #dc2626; }
-.back-btn { background: #64748b; }
+        .topbar {
+            background: white;
+            padding: 18px 22px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            margin-bottom: 25px;
+        }
 
-.search {
-    width: 100%;
-    padding: 13px;
-    margin: 15px 0;
-    border: 1px solid #cbd5e1;
-    border-radius: 7px;
-}
+        .topbar h2 {
+            color: #0f2747;
+        }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    min-width: 550px;
-}
+        .back-button {
+            background: #0f2747;
+            color: white;
+            padding: 10px 16px;
+            text-decoration: none;
+            border-radius: 7px;
+        }
 
-th,td {
-    padding: 13px;
-    border-bottom: 1px solid #e2e8f0;
-    text-align: left;
-}
+        .welcome {
+            background: linear-gradient(120deg, #0f2747, #2563eb);
+            padding: 28px;
+            color: white;
+            border-radius: 14px;
+            margin-bottom: 25px;
+        }
 
-th {
-    background: #102b50;
-    color: white;
-}
+        .welcome h1 {
+            margin-bottom: 10px;
+            font-size: 25px;
+        }
 
-.table-wrap { overflow-x: auto; }
+        .welcome p {
+            color: #dbeafe;
+            line-height: 1.6;
+        }
 
-.hidden { display: none !important; }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
 
-#message {
-    font-weight: bold;
-    margin-top: 12px;
-    overflow-wrap: anywhere;
-}
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
 
-.member-card {
-    padding: 13px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    margin: 10px 0;
-}
+        .stat-card p {
+            color: #64748b;
+            margin-bottom: 10px;
+        }
 
-@media(max-width:650px) {
-    .grid { grid-template-columns: 1fr; }
-    .panel { padding: 12px; }
-}
-</style>
+        .stat-card h2 {
+            color: #2563eb;
+            font-size: 30px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: minmax(260px, 350px) minmax(0, 1fr);
+            gap: 22px;
+            align-items: start;
+        }
+
+        .panel {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+
+        .panel h2 {
+            color: #0f2747;
+            margin-bottom: 18px;
+            font-size: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .form-group input:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 2px #dbeafe;
+        }
+
+        .primary-button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .primary-button:hover {
+            background: #1d4ed8;
+        }
+
+        .secondary-button {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: white;
+            color: #334155;
+            margin-top: 10px;
+            cursor: pointer;
+            display: none;
+        }
+
+        #familyMessage {
+            margin-top: 14px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .table-header h2 {
+            margin: 0;
+        }
+
+        .search-box {
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            min-width: 200px;
+            max-width: 100%;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            padding: 13px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #334155;
+        }
+
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .edit-family {
+            background: #dbeafe;
+            color: #1d4ed8;
+            border: none;
+            padding: 7px 11px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+
+        .delete-family {
+            background: #fee2e2;
+            color: #b91c1c;
+            border: none;
+            padding: 7px 11px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media(max-width: 1000px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .nav-links {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 5px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 15px;
+            }
+
+            .topbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .welcome h1 {
+                font-size: 21px;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<main class="container">
+    <!-- SIDEBAR -->
 
-<header class="header">
-    <h1>WGWLAD</h1>
-    <h2>Families Management</h2>
-    <p>Church Family Registration and Records</p>
-    <a href="dashboard.html">← Back to Dashboard</a>
-</header>
+    <aside class="sidebar">
 
-<section class="panel">
-    <h2>Register New Family</h2>
-
-    <form id="familyForm">
-        <div class="grid">
-            <div class="field">
-                <label>Family Name *</label>
-                <input id="family_name" required>
-            </div>
-
-            <div class="field">
-                <label>Address</label>
-                <input id="address">
-            </div>
+        <div class="logo">
+            <h2>WGWLAD</h2>
+            <p>Walda Guutuu Wangeelaa<br>Laaftoo Annee Diimaa</p>
         </div>
 
-        <button type="submit" style="margin-top:18px;">
-            SAVE FAMILY
-        </button>
-        <p id="message"></p>
-    </form>
-</section>
+        <nav class="nav-links">
 
-<section class="panel" id="familyList">
-    <h2>Registered Families</h2>
-    <p id="familyCount">Total Families: 0</p>
+            <a href="dashboard.html">Dashboard</a>
 
-    <input
-        class="search"
-        id="searchFamily"
-        type="search"
-        placeholder="Search family name or address..."
-    >
+            <a href="members.html">Members</a>
 
-    <div class="table-wrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>Family Name</th>
-                    <th>Address</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
-            <tbody id="familyTable">
-                <tr><td colspan="3">Loading families...</td></tr>
-            </tbody>
-        </table>
-    </div>
-</section>
+            <a href="families.html" class="active">Families</a>
 
-<section class="panel hidden" id="familyDetails">
-    <button class="back-btn" id="backButton">← BACK TO FAMILIES</button>
-    <div id="detailsContent"></div>
-</section>
+            <a href="finance.html">Finance</a>
 
-</main>
+            <a href="users.html">Users</a>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
+            <a href="settings.html">Settings</a>
 
-<script>
-const db = window.db;
+        </nav>
 
-const form = document.getElementById("familyForm");
-const message = document.getElementById("message");
-const familyTable = document.getElementById("familyTable");
-const familyCount = document.getElementById("familyCount");
-const searchInput = document.getElementById("searchFamily");
+    </aside>
 
-let families = [];
 
-function showMessage(text, success = false) {
-    message.textContent = text;
-    message.style.color = success ? "green" : "#dc2626";
-}
+    <!-- MAIN CONTENT -->
 
-function escapeHTML(value) {
-    return String(value ?? "").replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    })[char]);
-}
+    <main class="main">
 
-async function checkAccess() {
-    const { data: { user }, error } = await db.auth.getUser();
+        <div class="topbar">
 
-    if (error || !user) {
-        window.location.href = "index.html";
-        return false;
-    }
+            <h2>Family Management</h2>
 
-    const { data: profile, error: profileError } = await db
-        .from("user_profiles")
-        .select("role,is_active")
-        .eq("user_id", user.id)
-        .maybeSingle();
+            <a href="dashboard.html" class="back-button">
+                Back to Dashboard
+            </a>
 
-    if (profileError || !profile || !profile.is_active) {
-        alert("You do not have permission to access this page.");
-        window.location.href = "dashboard.html";
-        return false;
-    }
+        </div>
 
-    return true;
-}
 
-async function loadFamilies() {
-    familyTable.innerHTML =
-        '<tr><td colspan="3">Loading families...</td></tr>';
+        <!-- WELCOME -->
 
-    const { data, error } = await db
-        .from("families")
-        .select("family_id,family_name,address,created_at")
-        .order("created_at", { ascending: false });
+        <section class="welcome">
 
-    if (error) {
-        familyTable.innerHTML =
-            '<tr><td colspan="3">Error loading families: ' +
-            escapeHTML(error.message) + '</td></tr>';
-        return;
-    }
+            <h1>Family Management System</h1>
 
-    families = data || [];
-    renderFamilies();
-}
+            <p>
+                Manage church families, register new families,
+                update family information and maintain accurate records.
+            </p>
 
-function renderFamilies() {
-    const term = searchInput.value.trim().toLowerCase();
+        </section>
 
-    const filtered = families.filter(f =>
-        (f.family_name || "").toLowerCase().includes(term) ||
-        (f.address || "").toLowerCase().includes(term)
-    );
 
-    familyCount.textContent =
-        "Total Families: " + families.length;
+        <!-- STATISTICS -->
 
-    if (!filtered.length) {
-        familyTable.innerHTML =
-            '<tr><td colspan="3">No families found.</td></tr>';
-        return;
-    }
+        <section class="stats">
 
-    familyTable.innerHTML = filtered.map(f => `
-        <tr>
-            <td>
-                <button class="family-open"
-                    data-id="${escapeHTML(f.family_id)}">
-                    ${escapeHTML(f.family_name)}
-                </button>
-            </td>
-            <td>${escapeHTML(f.address || "-")}</td>
-            <td>
-                <button class="delete-btn family-delete"
-                    data-id="${escapeHTML(f.family_id)}">
-                    DELETE
-                </button>
-            </td>
-        </tr>
-    `).join("");
-}
+            <div class="stat-card">
 
-form.addEventListener("submit", async function(e) {
-    e.preventDefault();
+                <p>Total Registered Families</p>
 
-    const familyName =
-        document.getElementById("family_name").value.trim();
+                <h2 id="totalFamilies">0</h2>
 
-    const address =
-        document.getElementById("address").value.trim();
+            </div>
 
-    if (!familyName) {
-        showMessage("Please enter family name.");
-        return;
-    }
+            <div class="stat-card">
 
-    const { error } = await db.from("families").insert([{
-        family_name: familyName,
-        address: address || null
-    }]);
+                <p>Church Management</p>
 
-    if (error) {
-        showMessage("Save failed: " + error.message);
-        return;
-    }
+                <h2>WGWLAD</h2>
 
-    form.reset();
-    showMessage("Family registered successfully.", true);
-    await loadFamilies();
-});
+            </div>
 
-searchInput.addEventListener("input", renderFamilies);
+        </section>
 
-familyTable.addEventListener("click", async function(e) {
-    const openButton = e.target.closest(".family-open");
-    const deleteButton = e.target.closest(".family-delete");
 
-    if (openButton) {
-        await openFamily(openButton.dataset.id);
-    }
+        <!-- CONTENT -->
 
-    if (deleteButton) {
-        await deleteFamily(deleteButton.dataset.id);
-    }
-});
+        <section class="content-grid">
 
-async function openFamily(familyId) {
-    const family = families.find(f => f.family_id === familyId);
-    if (!family) return;
 
-    const { data: members, error } = await db
-        .from("members")
-        .select("*")
-        .eq("family_id", familyId)
-        .order("created_at", { ascending: true });
+            <!-- FAMILY REGISTRATION -->
 
-    if (error) {
-        alert("Could not load members: " + error.message);
-        return;
-    }
+            <div class="panel">
 
-    const content = document.getElementById("detailsContent");
+                <h2>Register New Family</h2>
 
-    content.innerHTML = `
-        <h2>${escapeHTML(family.family_name)}</h2>
-        <p><b>Address:</b> ${escapeHTML(family.address || "-")}</p>
-        <h3>Family Members</h3>
-        ${
-            members && members.length
-            ? members.map(m => `
-                <div class="member-card">
-                    <h3>${escapeHTML(
-                        [m.first_name, m.father_name, m.grandfather_name]
-                        .filter(Boolean).join(" ")
-                    )}</h3>
-                    <p><b>Gender:</b> ${escapeHTML(m.gender || "-")}</p>
-                    <p><b>Phone:</b> ${escapeHTML(m.phone || "-")}</p>
-                    <p><b>Marital Status:</b> ${escapeHTML(m.marital_status || "-")}</p>
-                    <p><b>Department:</b> ${escapeHTML(m.department || "-")}</p>
-                    <p><b>Membership Status:</b> ${escapeHTML(m.membership_status || "-")}</p>
-                    <p><b>Family Head:</b> ${m.is_family_head ? "Yes" : "No"}</p>
+                <form id="familyForm">
+
+                    <div class="form-group">
+
+                        <label for="family_name">
+                            Family Name *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="family_name"
+                            name="family_name"
+                            placeholder="Enter family name"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="address">
+                            Family Address
+                        </label>
+
+                        <input
+                            type="text"
+                            id="address"
+                            name="address"
+                            placeholder="Enter family address"
+                        >
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="primary-button"
+                        id="saveFamily"
+                    >
+                        Save Family
+                    </button>
+
+
+                    <button
+                        type="button"
+                        class="secondary-button"
+                        id="cancelFamilyEdit"
+                    >
+                        Cancel Editing
+                    </button>
+
+                    <p id="familyMessage" aria-live="polite"></p>
+
+                </form>
+
+            </div>
+
+
+            <!-- FAMILY LIST -->
+
+            <div class="panel">
+
+                <div class="table-header">
+
+                    <h2>Registered Families</h2>
+
+                    <input
+                        type="search"
+                        id="familySearch"
+                        class="search-box"
+                        placeholder="Search family..."
+                    >
+
                 </div>
-            `).join("")
-            : "<p>No members registered in this family yet.</p>"
-        }
-    `;
 
-    document.getElementById("familyList").classList.add("hidden");
-    document.getElementById("familyDetails").classList.remove("hidden");
-}
 
-document.getElementById("backButton").addEventListener("click", () => {
-    document.getElementById("familyDetails").classList.add("hidden");
-    document.getElementById("familyList").classList.remove("hidden");
-});
+                <div class="table-wrapper">
 
-async function deleteFamily(familyId) {
-    const family = families.find(f => f.family_id === familyId);
-    if (!family) return;
+                    <table>
 
-    const { count, error: countError } = await db
-        .from("members")
-        .select("member_id", { count: "exact", head: true })
-        .eq("family_id", familyId);
+                        <thead>
 
-    if (countError) {
-        alert("Could not check family members: " + countError.message);
-        return;
-    }
+                            <tr>
+                                <th>No.</th>
+                                <th>Family Name</th>
+                                <th>Address</th>
+                                <th>Registration Date</th>
+                                <th>Actions</th>
+                            </tr>
 
-    if (count > 0) {
-        alert("This family has registered members. Do not delete it before moving or removing those member records.");
-        return;
-    }
+                        </thead>
 
-    if (!confirm("Delete family " + family.family_name + "?")) return;
+                        <tbody id="familiesTableBody">
 
-    const { error } = await db
-        .from("families")
-        .delete()
-        .eq("family_id", familyId);
+                            <tr>
+                                <td colspan="5">Loading families...</td>
+                            </tr>
 
-    if (error) {
-        alert("Delete failed: " + error.message);
-        return;
-    }
+                        </tbody>
 
-    await loadFamilies();
-}
+                    </table>
 
-async function initialize() {
-    if (!db) {
-        alert("Database connection not found. Check config.js.");
-        return;
-    }
+                </div>
 
-    const allowed = await checkAccess();
-    if (allowed) await loadFamilies();
-}
+            </div>
 
-initialize();
-</script>
+        </section>
+
+
+        <footer class="footer">
+
+            WGWLAD Church Management System © 2026
+
+        </footer>
+
+    </main>
+
+
+    <!-- SCRIPTS -->
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="config.js"></script>
+
+    <script src="families.js"></script>
+
+    <script>
+        // Update total families when table loads.
+        // The main families.js handles data retrieval.
+        const familyObserver = new MutationObserver(() => {
+
+            const rows = document.querySelectorAll(
+                "#familiesTableBody tr"
+            );
+
+            const totalElement = document.getElementById("totalFamilies");
+
+            if (!totalElement) return;
+
+            if (rows.length === 1 &&
+                rows[0].textContent.includes("No families found")) {
+
+                totalElement.textContent = "0";
+
+            } else if (rows.length === 1 &&
+                rows[0].textContent.includes("Loading")) {
+
+                return;
+
+            } else if (rows.length === 1 &&
+                rows[0].textContent.includes("Unable")) {
+
+                return;
+
+            } else {
+
+                totalElement.textContent = rows.length;
+            }
+
+        });
+
+        familyObserver.observe(
+            document.getElementById("familiesTableBody"),
+            { childList: true }
+        );
+    </script>
 
 </body>
 </html>
