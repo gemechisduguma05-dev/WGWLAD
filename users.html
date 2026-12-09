@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WGWLAD | User Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            color: #1e293b;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #0b2c50;
+            color: white;
+            padding: 22px 15px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            text-align: center;
+            padding: 12px 5px 25px;
+            border-bottom: 1px solid #36516e;
+        }
+
+        .logo span {
+            font-size: 38px;
+            color: #f87171;
+        }
+
+        .logo h2 {
+            font-size: 19px;
+            margin: 8px 0;
+        }
+
+        .logo p {
+            font-size: 11px;
+            color: #bfdbfe;
+            line-height: 1.5;
+        }
+
+        .menu {
+            margin-top: 25px;
+        }
+
+        .menu a {
+            display: block;
+            color: #dbeafe;
+            text-decoration: none;
+            padding: 13px;
+            border-radius: 7px;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: #1976d2;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 25px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .topbar h1 {
+            color: #0b2c50;
+            font-size: 25px;
+        }
+
+        .topbar p {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0000000c;
+            margin-bottom: 22px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .stat {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #1976d2;
+            box-shadow: 0 3px 12px #0000000b;
+        }
+
+        .stat p {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .stat h2 {
+            color: #0b2c50;
+            font-size: 25px;
+        }
+
+        .section-title {
+            color: #0b2c50;
+            font-size: 18px;
+            margin-bottom: 18px;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        input,
+        select {
+            padding: 11px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            background: white;
+            font-size: 13px;
+            max-width: 100%;
+        }
+
+        #userSearch {
+            width: 280px;
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 750px;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 13px 11px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #0b2c50;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .active-status {
+            color: #166534;
+            background: #dcfce7;
+        }
+
+        .inactive-status {
+            color: #991b1b;
+            background: #fee2e2;
+        }
+
+        .role-select {
+            min-width: 130px;
+        }
+
+        .action-btn {
+            border: none;
+            padding: 8px 11px;
+            border-radius: 6px;
+            cursor: pointer;
+            color: white;
+            background: #1976d2;
+        }
+
+        .action-btn:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+        #usersMessage {
+            display: none;
+            padding: 12px;
+            border-radius: 7px;
+            margin-bottom: 15px;
+            font-size: 13px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        @media(max-width: 850px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 650px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 12px;
+            }
+
+            .logo {
+                padding: 5px 5px 12px;
+            }
+
+            .logo span {
+                font-size: 27px;
+            }
+
+            .menu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 5px;
+                margin-top: 12px;
+            }
+
+            .menu a {
+                padding: 9px;
+                margin: 0;
+                font-size: 12px;
+            }
+
+            .main {
+                padding: 14px;
+            }
+
+            #userSearch {
+                width: 100%;
+            }
+
+            .topbar h1 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span>✝</span>
+            <h2>WGWLAD</h2>
+            <p>Walda Guutuu Wangeelaa<br>Laaftoo Annee Diimaa</p>
+        </div>
+
+        <nav class="menu">
+            <a href="dashboard.html">🏠 Dashboard</a>
+            <a href="members.html">👥 Members</a>
+            <a href="families.html">👨‍👩‍👧 Families</a>
+            <a href="finance.html">💰 Finance</a>
+            <a href="users.html" class="active">👤 Users</a>
+            <a href="settings.html">⚙️ Settings</a>
+            <a href="index.html">🚪 Login</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>User Management</h1>
+                <p>Manage system users, roles and account status.</p>
+            </div>
+            <div>✝ WGWLAD Administration</div>
+        </header>
+
+        <section class="stats">
+            <div class="stat">
+                <p>Total Users</p>
+                <h2 id="totalUsers">0</h2>
+            </div>
+
+            <div class="stat">
+                <p>Active Users</p>
+                <h2 id="activeUsers">0</h2>
+            </div>
+
+            <div class="stat">
+                <p>Inactive Users</p>
+                <h2 id="inactiveUsers">0</h2>
+            </div>
+        </section>
+
+        <section class="card">
+
+            <h2 class="section-title">👥 Registered System Users</h2>
+
+            <div id="usersMessage"></div>
+
+            <div class="toolbar">
+                <input
+                    type="search"
+                    id="userSearch"
+                    placeholder="Search by name, username or phone..."
+                >
+
+                <button type="button" class="action-btn" id="refreshUsers">
+                    Refresh Users
+                </button>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Full Name</th>
+                            <th>Username</th>
+                            <th>Phone</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="usersTableBody">
+                        <tr>
+                            <td colspan="6">Loading users...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            © 2026 WGWLAD Church Management System
+        </footer>
+
+    </main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="users.js"></script>
+
+</body>
+</html>
