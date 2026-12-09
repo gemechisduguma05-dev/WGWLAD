@@ -1,4 +1,3 @@
-
 const db = window.db;
 
 const form = document.getElementById("memberForm");
@@ -26,6 +25,8 @@ const cancelEditButton = document.getElementById("cancelEdit");
 let editingMemberId = null;
 let editingFamilyId = null;
 let allMembers = [];
+let currentUser = null;
+let currentProfile = null;
 
 
 // ===============================
@@ -65,6 +66,49 @@ function fullName(first, father, grandfather) {
         .trim();
 }
 
+
+// ===============================
+// ACTIVITY LOGGING
+// ===============================
+
+async function logActivity(action, module, description, recordId = null) {
+    try {
+        if (!currentUser) {
+            const { data, error } = await db.auth.getUser();
+
+            if (error || !data.user) {
+                console.error("Activity log skipped: user not authenticated.");
+                return;
+            }
+
+            currentUser = data.user;
+        }
+
+        const { error } = await db
+            .from("activity_logs")
+            .insert({
+                user_id: currentUser.id,
+                user_name: currentProfile?.full_name || currentUser.email || "User",
+                action,
+                module,
+                description,
+                record_id: recordId ? String(recordId) : null
+            });
+
+        if (error) {
+            console.error("Activity log insert failed:", error.message);
+        }
+
+    } catch (error) {
+        console.error("Activity logging error:", error);
+    }
+}
+
+
+// ===============================
+// VIEW NAVIGATION
+// ===============================
+
 function showView(view) {
     const registration = view === "registration";
 
@@ -75,10 +119,16 @@ function showView(view) {
     membersFileTab.classList.toggle("active", !registration);
 }
 
+
+// ===============================
+// CHILD ROW
+// ===============================
+
 function createChildRow(child = {}) {
     const row = document.createElement("div");
 
     row.className = "child-row";
+
     row.style.cssText = `
         display:grid;
         grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
@@ -152,7 +202,7 @@ async function checkUserAccess() {
 
     const { data: profile, error } = await db
         .from("user_profiles")
-        .select("role,is_active")
+        .select("full_name, role, is_active")
         .eq("user_id", user.id)
         .single();
 
@@ -161,6 +211,9 @@ async function checkUserAccess() {
         window.location.href = "index.html";
         return false;
     }
+
+    currentUser = user;
+    currentProfile = profile;
 
     const allowedRoles = [
         "super_admin",
@@ -324,7 +377,7 @@ async function loadFamilies() {
 
 
 // ===============================
-// DISPLAY FAMILY NAMES ONLY
+// DISPLAY FAMILY NAMES
 // ===============================
 
 function renderFamilies(families) {
@@ -408,7 +461,7 @@ async function openFamilyDetails(familyItem) {
         .in("member_id", memberIds);
 
     if (spouseError || childrenError) {
-        familyDetailsContent.innerHTML =
+        familyDetailsContent.textContent =
             "Could not load all family information.";
         console.error(spouseError || childrenError);
         return;
@@ -522,6 +575,8 @@ async function openFamilyDetails(familyItem) {
             });
         });
 }
+
+
 // ===============================
 // EDIT MEMBER
 // ===============================
@@ -572,6 +627,7 @@ async function editMember(memberId) {
     setValue("emergency_contact_phone", member.emergency_contact_phone);
 
     const familyHead = document.getElementById("is_family_head");
+
     if (familyHead) {
         familyHead.checked = Boolean(member.is_family_head);
     }
@@ -587,6 +643,7 @@ async function editMember(memberId) {
         setValue("wife_baptism_date", spouse.baptism_date);
 
         spouseSection.style.display = "block";
+
     } else {
         spouseSection.style.display = "none";
     }
@@ -653,7 +710,6 @@ form.addEventListener("submit", async function (event) {
             department: getValue("department")
         };
 
-        // Create or update family record
         let familyId = editingFamilyId;
 
         if (familyId) {
@@ -703,7 +759,7 @@ form.addEventListener("submit", async function (event) {
             memberId = newMember.member_id;
         }
 
-        // Save spouse
+        // SAVE SPOUSE
         if (getValue("marital_status") === "Married") {
             const spouseName = getValue("wife_first_name");
 
@@ -744,6 +800,7 @@ form.addEventListener("submit", async function (event) {
                     if (error) throw error;
                 }
             }
+
         } else {
             const { error } = await db
                 .from("spouses")
@@ -753,7 +810,7 @@ form.addEventListener("submit", async function (event) {
             if (error) throw error;
         }
 
-        // Save children
+        // SAVE CHILDREN
         const children = getChildrenFromForm();
 
         const { error: deleteChildrenError } = await db
@@ -778,6 +835,16 @@ form.addEventListener("submit", async function (event) {
 
             if (childInsertError) throw childInsertError;
         }
+
+        // RECORD ACTIVITY
+        await logActivity(
+            editingMemberId ? "Member Updated" : "Member Registered",
+            "members",
+            editingMemberId
+                ? `Updated member record for ${mainName}.`
+                : `Registered new member and family record for ${mainName}.`,
+            memberId
+        );
 
         showMessage(
             editingMemberId
@@ -845,7 +912,7 @@ async function deleteMember(memberId) {
 
         if (deleteError) throw deleteError;
 
-        // Delete family record only if no other members belong to it
+        // DELETE FAMILY ONLY IF IT HAS NO OTHER MEMBERS
         const { data: remainingMembers, error: remainingError } = await db
             .from("members")
             .select("member_id")
@@ -861,6 +928,14 @@ async function deleteMember(memberId) {
 
             if (familyDeleteError) throw familyDeleteError;
         }
+
+        // RECORD ACTIVITY
+        await logActivity(
+            "Member Deleted",
+            "members",
+            "Deleted a member record and its associated spouse/children records.",
+            memberId
+        );
 
         alert("Member deleted successfully.");
 
