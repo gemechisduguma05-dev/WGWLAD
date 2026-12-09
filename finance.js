@@ -359,3 +359,4 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     await initializeFinance();
 });
+
