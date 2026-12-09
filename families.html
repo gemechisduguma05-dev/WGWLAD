@@ -4,8 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>WGWLAD | Family Management</title>
+    <title>WGWLAD | Finance Management</title>
 
     <style>
         * {
@@ -16,110 +15,108 @@
         }
 
         body {
-            background: #f1f5f9;
+            background: #f3f7fc;
             color: #1e293b;
         }
 
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
         .sidebar {
-            position: fixed;
-            left: 0;
-            top: 0;
             width: 250px;
-            height: 100vh;
-            background: #0f2747;
+            background: #0b2c50;
             color: white;
             padding: 25px 15px;
-            overflow-y: auto;
+            flex-shrink: 0;
         }
 
         .logo {
             text-align: center;
-            padding-bottom: 25px;
-            border-bottom: 1px solid #334b68;
+            padding: 10px 5px 25px;
+            border-bottom: 1px solid #36516e;
+        }
+
+        .logo .cross {
+            font-size: 38px;
+            color: #f87171;
+            font-weight: bold;
         }
 
         .logo h2 {
-            color: #7dd3fc;
-            font-size: 23px;
-            margin-bottom: 8px;
+            font-size: 17px;
+            margin-top: 8px;
+            line-height: 1.5;
         }
 
         .logo p {
-            font-size: 12px;
-            line-height: 1.5;
-            color: #cbd5e1;
+            color: #bfdbfe;
+            font-size: 11px;
+            margin-top: 5px;
         }
 
-        .nav-links {
+        .menu {
             margin-top: 25px;
         }
 
-        .nav-links a {
+        .menu a {
             display: block;
+            color: #dbeafe;
             text-decoration: none;
-            color: #e2e8f0;
             padding: 13px 15px;
             border-radius: 8px;
-            margin-bottom: 8px;
-            transition: 0.3s;
+            margin-bottom: 7px;
+            font-size: 14px;
+            transition: 0.2s;
         }
 
-        .nav-links a:hover,
-        .nav-links a.active {
-            background: #2563eb;
+        .menu a:hover,
+        .menu a.active {
+            background: #1976d2;
             color: white;
         }
 
+        /* MAIN */
         .main {
-            margin-left: 250px;
+            flex: 1;
+            min-width: 0;
             padding: 25px;
         }
 
         .topbar {
-            background: white;
-            padding: 18px 22px;
-            border-radius: 12px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 15px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            flex-wrap: wrap;
             margin-bottom: 25px;
         }
 
-        .topbar h2 {
-            color: #0f2747;
-        }
-
-        .back-button {
-            background: #0f2747;
-            color: white;
-            padding: 10px 16px;
-            text-decoration: none;
-            border-radius: 7px;
-        }
-
-        .welcome {
-            background: linear-gradient(120deg, #0f2747, #2563eb);
-            padding: 28px;
-            color: white;
-            border-radius: 14px;
-            margin-bottom: 25px;
-        }
-
-        .welcome h1 {
-            margin-bottom: 10px;
+        .topbar h1 {
+            color: #0b2c50;
             font-size: 25px;
         }
 
-        .welcome p {
-            color: #dbeafe;
-            line-height: 1.6;
+        .topbar p {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 6px;
         }
 
+        .user-label {
+            background: white;
+            padding: 11px 16px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px #0000000c;
+            font-size: 13px;
+        }
+
+        /* STATISTICS */
         .stats {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 18px;
             margin-bottom: 25px;
         }
@@ -128,120 +125,152 @@
             background: white;
             padding: 22px;
             border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            box-shadow: 0 3px 12px #0000000b;
+            border-left: 5px solid #1976d2;
+        }
+
+        .stat-card.income {
+            border-color: #16a34a;
+        }
+
+        .stat-card.expense {
+            border-color: #dc2626;
+        }
+
+        .stat-card.balance {
+            border-color: #1976d2;
         }
 
         .stat-card p {
             color: #64748b;
-            margin-bottom: 10px;
+            font-size: 13px;
+            margin-bottom: 12px;
         }
 
         .stat-card h2 {
-            color: #2563eb;
-            font-size: 30px;
+            font-size: 23px;
+            overflow-wrap: anywhere;
         }
 
-        .content-grid {
-            display: grid;
-            grid-template-columns: minmax(260px, 350px) minmax(0, 1fr);
-            gap: 22px;
-            align-items: start;
+        .income h2 {
+            color: #15803d;
         }
 
-        .panel {
+        .expense h2 {
+            color: #dc2626;
+        }
+
+        .balance h2 {
+            color: #1976d2;
+        }
+
+        /* CONTENT CARDS */
+        .content-card {
             background: white;
-            padding: 22px;
+            padding: 23px;
             border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            box-shadow: 0 3px 12px #0000000b;
+            margin-bottom: 25px;
         }
 
-        .panel h2 {
-            color: #0f2747;
-            margin-bottom: 18px;
-            font-size: 20px;
+        .section-title {
+            color: #0b2c50;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        /* FORM */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 17px;
         }
 
         .form-group {
-            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
 
-        .form-group label {
-            display: block;
-            margin-bottom: 7px;
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            color: #334155;
+            font-size: 13px;
             font-weight: 600;
-            font-size: 14px;
         }
 
-        .form-group input {
+        input,
+        select,
+        textarea {
             width: 100%;
             padding: 12px;
             border: 1px solid #cbd5e1;
             border-radius: 7px;
             outline: none;
             font-size: 14px;
-        }
-
-        .form-group input:focus {
-            border-color: #2563eb;
-            box-shadow: 0 0 0 2px #dbeafe;
-        }
-
-        .primary-button {
-            width: 100%;
-            padding: 13px;
-            border: none;
-            border-radius: 7px;
-            background: #2563eb;
-            color: white;
-            font-size: 15px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .primary-button:hover {
-            background: #1d4ed8;
-        }
-
-        .secondary-button {
-            width: 100%;
-            padding: 11px;
-            border: 1px solid #cbd5e1;
-            border-radius: 7px;
             background: white;
-            color: #334155;
-            margin-top: 10px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: #1976d2;
+            box-shadow: 0 0 0 2px #1976d21c;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 85px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
             cursor: pointer;
-            display: none;
-        }
-
-        #familyMessage {
-            margin-top: 14px;
             font-size: 14px;
-            line-height: 1.5;
+            font-weight: 600;
         }
 
+        .btn-primary {
+            background: #1976d2;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #125ca8;
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* SEARCH AND TABLE */
         .table-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 15px;
             flex-wrap: wrap;
-            gap: 12px;
             margin-bottom: 18px;
         }
 
-        .table-header h2 {
-            margin: 0;
-        }
-
         .search-box {
-            padding: 11px;
-            border: 1px solid #cbd5e1;
-            border-radius: 7px;
-            min-width: 200px;
-            max-width: 100%;
+            max-width: 300px;
         }
 
-        .table-wrapper {
+        .table-container {
             width: 100%;
             overflow-x: auto;
         }
@@ -249,86 +278,111 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 600px;
+            min-width: 750px;
         }
 
-        th, td {
+        th,
+        td {
             padding: 13px 12px;
-            text-align: left;
             border-bottom: 1px solid #e2e8f0;
-            font-size: 14px;
+            text-align: left;
+            font-size: 13px;
         }
 
         th {
+            background: #eff6ff;
+            color: #0b2c50;
+            font-weight: 700;
+        }
+
+        tr:hover td {
             background: #f8fafc;
-            color: #334155;
         }
 
-        tr:hover {
-            background: #f8fafc;
-        }
-
-        .edit-family {
-            background: #dbeafe;
-            color: #1d4ed8;
-            border: none;
-            padding: 7px 11px;
-            border-radius: 5px;
-            cursor: pointer;
-            margin-right: 5px;
-        }
-
-        .delete-family {
-            background: #fee2e2;
-            color: #b91c1c;
-            border: none;
-            padding: 7px 11px;
-            border-radius: 5px;
-            cursor: pointer;
+        #financeMessage {
+            display: none;
+            padding: 12px;
+            border-radius: 7px;
+            background: #f0fdf4;
+            margin-bottom: 15px;
+            font-size: 13px;
         }
 
         .footer {
             text-align: center;
-            padding: 25px;
-            color: #64748b;
-            font-size: 13px;
+            color: #94a3b8;
+            font-size: 12px;
+            padding: 20px;
         }
 
-        @media(max-width: 1000px) {
-            .content-grid {
+        /* MOBILE */
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 210px;
+            }
+
+            .stats {
                 grid-template-columns: 1fr;
             }
         }
 
-        @media(max-width: 700px) {
-            .sidebar {
-                position: relative;
-                width: 100%;
-                height: auto;
+        @media (max-width: 650px) {
+            .layout {
+                flex-direction: column;
             }
 
-            .nav-links {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
+            .sidebar {
+                width: 100%;
+                padding: 12px;
+            }
+
+            .logo {
+                padding: 5px 5px 12px;
+            }
+
+            .logo .cross {
+                font-size: 27px;
+            }
+
+            .logo h2 {
+                font-size: 15px;
+            }
+
+            .menu {
+                display: flex;
+                flex-wrap: wrap;
                 gap: 5px;
+                margin-top: 12px;
+            }
+
+            .menu a {
+                padding: 9px 11px;
+                margin: 0;
+                font-size: 12px;
             }
 
             .main {
-                margin-left: 0;
                 padding: 15px;
             }
 
-            .topbar {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .welcome h1 {
+            .topbar h1 {
                 font-size: 21px;
             }
 
-            .search-box {
-                width: 100%;
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .content-card {
+                padding: 16px;
+            }
+
+            .stat-card h2 {
+                font-size: 20px;
             }
         }
     </style>
@@ -336,264 +390,222 @@
 
 <body>
 
-    <!-- SIDEBAR -->
+<div class="layout">
 
+    <!-- SIDEBAR -->
     <aside class="sidebar">
 
         <div class="logo">
+            <div class="cross">✝</div>
             <h2>WGWLAD</h2>
             <p>Walda Guutuu Wangeelaa<br>Laaftoo Annee Diimaa</p>
         </div>
 
-        <nav class="nav-links">
-
-            <a href="dashboard.html">Dashboard</a>
-
-            <a href="members.html">Members</a>
-
-            <a href="families.html" class="active">Families</a>
-
-            <a href="finance.html">Finance</a>
-
-            <a href="users.html">Users</a>
-
-            <a href="settings.html">Settings</a>
-
+        <nav class="menu">
+            <a href="dashboard.html">🏠 Dashboard</a>
+            <a href="members.html">👥 Members</a>
+            <a href="families.html">👨‍👩‍👧 Families</a>
+            <a href="finance.html" class="active">💰 Finance</a>
+            <a href="users.html">👤 Users</a>
+            <a href="settings.html">⚙️ Settings</a>
+            <a href="index.html">🚪 Logout</a>
         </nav>
 
     </aside>
 
-
     <!-- MAIN CONTENT -->
-
     <main class="main">
 
-        <div class="topbar">
+        <header class="topbar">
+            <div>
+                <h1>Finance Management</h1>
+                <p>Manage church income, expenses and financial balance.</p>
+            </div>
 
-            <h2>Family Management</h2>
+            <div class="user-label">
+                ✝ WGWLAD Finance
+            </div>
+        </header>
 
-            <a href="dashboard.html" class="back-button">
-                Back to Dashboard
-            </a>
-
-        </div>
-
-
-        <!-- WELCOME -->
-
-        <section class="welcome">
-
-            <h1>Family Management System</h1>
-
-            <p>
-                Manage church families, register new families,
-                update family information and maintain accurate records.
-            </p>
-
-        </section>
-
-
-        <!-- STATISTICS -->
-
+        <!-- FINANCIAL STATISTICS -->
         <section class="stats">
 
-            <div class="stat-card">
-
-                <p>Total Registered Families</p>
-
-                <h2 id="totalFamilies">0</h2>
-
+            <div class="stat-card income">
+                <p>💚 Total Income</p>
+                <h2 id="totalIncome">0.00 ETB</h2>
             </div>
 
-            <div class="stat-card">
+            <div class="stat-card expense">
+                <p>❤️ Total Expenses</p>
+                <h2 id="totalExpenses">0.00 ETB</h2>
+            </div>
 
-                <p>Church Management</p>
-
-                <h2>WGWLAD</h2>
-
+            <div class="stat-card balance">
+                <p>💙 Current Balance</p>
+                <h2 id="currentBalance">0.00 ETB</h2>
             </div>
 
         </section>
 
+        <!-- TRANSACTION FORM -->
+        <section class="content-card">
 
-        <!-- CONTENT -->
+            <h2 class="section-title">➕ Register Financial Transaction</h2>
 
-        <section class="content-grid">
+            <div id="financeMessage"></div>
 
+            <form id="financeForm">
 
-            <!-- FAMILY REGISTRATION -->
-
-            <div class="panel">
-
-                <h2>Register New Family</h2>
-
-                <form id="familyForm">
+                <div class="form-grid">
 
                     <div class="form-group">
+                        <label for="transaction_type">Transaction Type *</label>
 
-                        <label for="family_name">
-                            Family Name *
-                        </label>
+                        <select id="transaction_type" required>
+                            <option value="">Select Transaction Type</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
 
+                    <div class="form-group">
+                        <label for="category">Category *</label>
+
+                        <select id="category" required>
+                            <option value="">Select Category</option>
+
+                            <optgroup label="Income Categories">
+                                <option value="Offering">Offering</option>
+                                <option value="Tithe">Tithe</option>
+                                <option value="Donation">Donation</option>
+                                <option value="Fundraising">Fundraising</option>
+                                <option value="Other Income">Other Income</option>
+                            </optgroup>
+
+                            <optgroup label="Expense Categories">
+                                <option value="Salary">Salary</option>
+                                <option value="Utilities">Utilities</option>
+                                <option value="Church Maintenance">Church Maintenance</option>
+                                <option value="Charity">Charity</option>
+                                <option value="Transport">Transport</option>
+                                <option value="Other Expense">Other Expense</option>
+                            </optgroup>
+
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount (ETB) *</label>
                         <input
-                            type="text"
-                            id="family_name"
-                            name="family_name"
-                            placeholder="Enter family name"
+                            type="number"
+                            id="amount"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="Enter amount"
                             required
                         >
-
                     </div>
-
 
                     <div class="form-group">
-
-                        <label for="address">
-                            Family Address
-                        </label>
-
+                        <label for="transaction_date">Transaction Date *</label>
                         <input
-                            type="text"
-                            id="address"
-                            name="address"
-                            placeholder="Enter family address"
+                            type="date"
+                            id="transaction_date"
+                            required
                         >
-
                     </div>
 
+                    <div class="form-group">
+                        <label for="reference">Reference Number</label>
+                        <input
+                            type="text"
+                            id="reference"
+                            placeholder="Receipt or reference number"
+                        >
+                    </div>
 
+                    <div class="form-group full">
+                        <label for="description">Description</label>
+                        <textarea
+                            id="description"
+                            placeholder="Enter transaction details..."
+                        ></textarea>
+                    </div>
+
+                </div>
+
+                <div class="form-actions">
                     <button
                         type="submit"
-                        class="primary-button"
-                        id="saveFamily"
+                        class="btn btn-primary"
+                        id="saveTransaction"
                     >
-                        Save Family
+                        Save Transaction
                     </button>
+                </div>
 
+            </form>
 
-                    <button
-                        type="button"
-                        class="secondary-button"
-                        id="cancelFamilyEdit"
-                    >
-                        Cancel Editing
-                    </button>
+        </section>
 
-                    <p id="familyMessage" aria-live="polite"></p>
+        <!-- TRANSACTION HISTORY -->
+        <section class="content-card">
 
-                </form>
+            <div class="table-header">
+
+                <h2 class="section-title" style="margin-bottom:0;">
+                    📋 Financial Transaction History
+                </h2>
+
+                <input
+                    type="search"
+                    id="financeSearch"
+                    class="search-box"
+                    placeholder="Search transactions..."
+                >
 
             </div>
 
+            <div class="table-container">
 
-            <!-- FAMILY LIST -->
+                <table>
 
-            <div class="panel">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Type</th>
+                            <th>Category</th>
+                            <th>Amount</th>
+                            <th>Reference</th>
+                            <th>Description</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
 
-                <div class="table-header">
+                    <tbody id="financeTableBody">
+                        <tr>
+                            <td colspan="7">Loading transactions...</td>
+                        </tr>
+                    </tbody>
 
-                    <h2>Registered Families</h2>
-
-                    <input
-                        type="search"
-                        id="familySearch"
-                        class="search-box"
-                        placeholder="Search family..."
-                    >
-
-                </div>
-
-
-                <div class="table-wrapper">
-
-                    <table>
-
-                        <thead>
-
-                            <tr>
-                                <th>No.</th>
-                                <th>Family Name</th>
-                                <th>Address</th>
-                                <th>Registration Date</th>
-                                <th>Actions</th>
-                            </tr>
-
-                        </thead>
-
-                        <tbody id="familiesTableBody">
-
-                            <tr>
-                                <td colspan="5">Loading families...</td>
-                            </tr>
-
-                        </tbody>
-
-                    </table>
-
-                </div>
+                </table>
 
             </div>
 
         </section>
 
-
         <footer class="footer">
-
-            WGWLAD Church Management System © 2026
-
+            © 2026 WGWLAD Church Management System. All Rights Reserved.
         </footer>
 
     </main>
 
+</div>
 
-    <!-- SCRIPTS -->
-
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <script src="config.js"></script>
-
-    <script src="families.js"></script>
-
-    <script>
-        // Update total families when table loads.
-        // The main families.js handles data retrieval.
-        const familyObserver = new MutationObserver(() => {
-
-            const rows = document.querySelectorAll(
-                "#familiesTableBody tr"
-            );
-
-            const totalElement = document.getElementById("totalFamilies");
-
-            if (!totalElement) return;
-
-            if (rows.length === 1 &&
-                rows[0].textContent.includes("No families found")) {
-
-                totalElement.textContent = "0";
-
-            } else if (rows.length === 1 &&
-                rows[0].textContent.includes("Loading")) {
-
-                return;
-
-            } else if (rows.length === 1 &&
-                rows[0].textContent.includes("Unable")) {
-
-                return;
-
-            } else {
-
-                totalElement.textContent = rows.length;
-            }
-
-        });
-
-        familyObserver.observe(
-            document.getElementById("familiesTableBody"),
-            { childList: true }
-        );
-    </script>
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="finance.js"></script>
 
 </body>
 </html>
